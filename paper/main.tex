@@ -1,0 +1,1151 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\Pt}{\widehat{\mathbb{P}}}
+\newcommand{\Et}{\widehat{\mathbb{E}}}
+
+\title[First passage percolation with a large common shift]{Strict comparison and variance corrections for first passage percolation with a large common shift}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{60K35, 60F17, 60E15}
+\keywords{first passage percolation, time constant, concave order, stable laws, optimal switching}
+
+\emergencystretch=2em
+
+\pagestyle{plain}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip18\p@\relax\bfseries\Large\@title\end{center}}
+\def\section{\@startsection{section}{1}\z@{.9\linespacing\@plus\linespacing}{.6\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+We consider first passage percolation on $\Z^d$, $d\ge2$, with independent passage times $r+X$, where $X$ is integrable and bounded below and the shift $r$ is large. Let $\mu_X(r)$ be the time constant in a coordinate direction. We prove that if $X$ and $Y$ have different laws and $X$ is smaller than $Y$ in the increasing concave order, then $\mu_X(r)<\mu_Y(r)$ for all sufficiently large $r$, without a condition on the atoms at the minima. The difference $r+\E X-\mu_X(r)$ is of the order of $\E\min((X-X')^2/r,|X-X'|)$, where $X'$ is an independent copy of $X$. It is asymptotic to a constant times $\Var(X)/r$ when the variance is finite (the constant is at least $1$ and is asymptotic to $\frac12\log d$ as $d\to\infty$), and to a constant times $r\Pb(X>r)$ when $\Pb(X>r)$ is regularly varying with index in $(-2,-1)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+In first passage percolation on $\Z^d$, $d\ge2$, the nearest-neighbour edges carry independent nonnegative passage times with a common law. The passage time $T(x,y)$ is the infimum, over nearest-neighbour paths from $x$ to $y$, of the sum of the passage times along the path. If the passage times are integrable, the \emph{time constant} in the first coordinate direction $e_1$ is
+\[
+ \mu=\lim_{n\to\infty}\frac{\E\,T(0,ne_1)}n .
+\]
+How does $\mu$ depend on the law of the passage times? Van den Berg and Kesten~\cite{vdBK93} compared laws in the following order. A real random variable $X$ is smaller than $Y$ in the \emph{increasing concave order}, or \emph{more variable} than $Y$, if $\E\varphi(X)\le\E\varphi(Y)$ for every increasing concave $\varphi$ for which both expectations exist. If the law of $X$ is more variable, its time constant is at most that of $Y$, and van den Berg and Kesten~\cite[Theorem~2.9]{vdBK93} proved that the inequality is strict if the laws are different, have finite means, and the law of $Y$ is \emph{useful}. The last condition concerns the atom of $Y$ at the minimum $y_0$ of its support. It must be smaller than the critical probability $p_c$ of bond percolation if $y_0=0$, and smaller than the critical probability $\vec p_c$ of oriented bond percolation if $y_0>0$. Van den Berg and Kesten asked whether the inequality remains strict if $y_0>0$ and $\Pb(Y=y_0)\ge\vec p_c$ \cite[Remark~2.14]{vdBK93}. In the plane Marchand~\cite[Theorem~1.2]{Mar02} proved that it does. In $d\ge3$ the question is open, and it is Question~3 in the survey of Auffinger, Damron and Hanson~\cite[Section~2.1]{ADH17}. (The survey states the condition for the atom of the more variable law. In~\cite{vdBK93} it is imposed on $Y$.)
+
+We study this question for passage times $r+X$ and $r+Y$ with a common shift $r$ that is large. We prove that the comparison is strict for every pair of different laws as in the theorem of van den Berg and Kesten once $r$ is large, whatever the atom of $Y$ is. A shift does not change the mass of the atom at the minimum. Hence the strict comparison of $r+X$ with $r+Y$ is known for every $r$ that makes the minima positive if $d=2$, and also if $d\ge3$ and the atom of $Y$ at its minimum has mass less than $\vec p_c$. For $d\ge3$ and an atom of mass at least $\vec p_c$ it is known when $X$ and $Y$ are bounded and $r$ is sufficiently large. This was proved in~\cite[Corollary~1.2]{ShmShift} from the expansion
+\begin{equation}\label{eq:old}
+ \mu=r+\E X-\kappa_{d-1}\frac{\Var(X)}r+o(1/r)\qquad(r\to\infty)
+\end{equation}
+for the passage times $r+X$ with bounded $X$ \cite[Theorem~1.1]{ShmShift}, in which $\kappa_{d-1}$ is a constant that depends only on the dimension. It is shown in~\cite{ShmShift} that $\kappa_{d-1}\in[1/2,\infty)$. In Section~\ref{sec:bounds} we prove that $\kappa_{d-1}\ge1$ in every dimension, that $\kappa_1\le2.53$, and that $\kappa_{d-1}=(\frac12+o(1))\log d$ as $d\to\infty$.
+
+Here we treat unbounded laws. Two things change. First, \eqref{eq:old} has no meaning when $\Var(X)=\infty$, and the proof in~\cite{ShmShift} uses strong approximation of partial sums by Brownian motion, for which exponential moments are needed. Second, and more seriously, no expansion of this kind can decide the comparison for all pairs. Let $\Pb(Y>x)$ be regularly varying with index in $(-2,-1)$, let $Y$ have an atom at $1$, and let $X$ be obtained from $Y$ by replacing the value $1$ by $0$ or $2$, with probability $1/2$ each. Then $X$ is more variable than $Y$, the two laws have the same mean and the same tail, and the leading correction terms of their time constants agree. The comparison is a statement about a term of lower order.
+
+\subsection{Results}
+Throughout, $X$ and $Y$ are integrable random variables that are bounded below. For $r$ so large that $r+X>0$ almost surely let $\mu_X(r)$ be the time constant in direction $e_1$ for independent passage times with the law of $r+X$, and put
+\[
+ D_X(r)=r+\E X-\mu_X(r).
+\]
+The straight path from $0$ to $ne_1$ shows that $D_X(r)\ge0$. Let $X'$ be an independent copy of $X$, and let
+\begin{equation}\label{eq:Theta}
+ \Theta_X(r)=\E\min\Big(\frac{(X-X')^2}r,\,|X-X'|\Big),\qquad r>0 .
+\end{equation}
+By dominated convergence $\Theta_X(r)\to0$ as $r\to\infty$, and $r\Theta_X(r)$ increases to $2\Var(X)\in[0,\infty]$.
+
+\begin{theorem}\label{thm:compare}
+Let $X$ and $Y$ be integrable and bounded below, with different laws, and let $X$ be smaller than $Y$ in the increasing concave order. Then there is $r_0<\infty$ such that $\mu_X(r)<\mu_Y(r)$ for all $r\ge r_0$. If $\E X=\E Y$ and $Y$ is not constant, there are positive constants $c$ and $C$ such that
+\begin{equation}\label{eq:gap}
+ \mu_Y(r)-\mu_X(r)\ \ge\ c\,\Theta_Y(r)\,e^{-C\,r\Theta_Y(r)}\qquad\text{for all }r\ge r_0 .
+\end{equation}
+The numbers $r_0,c,C$ depend on the two laws and on $d$.
+\end{theorem}
+
+There is no condition on the atoms of $X$ and $Y$. In $d\ge3$ the theorem therefore gives a partial answer to Question~3 of~\cite{ADH17}. It covers every pair of integrable laws after a sufficiently large common shift. For a prescribed shift the question remains open, since $r_0$ depends on the pair. For $d=2$, and for $d\ge3$ when the atom of $Y$ at its minimum has mass less than $\vec p_c$, the strict inequality itself is contained in~\cite{vdBK93,Mar02}, and only the bound~\eqref{eq:gap} is added.
+
+The right-hand side of~\eqref{eq:gap} is of order $1/r$ if $\Var(Y)<\infty$, because $r\Theta_Y(r)$ is then bounded. In general $r\Theta_Y(r)=o(r)$, so the difference is at least $e^{-o(r)}$.
+
+\begin{theorem}\label{thm:order}
+There is a constant $C_d<\infty$, which depends only on $d$, such that for every integrable $X$ that is bounded below, and all sufficiently large $r$,
+\[
+ \tfrac1{16}\,\Theta_X(r)\ \le\ D_X(r)\ \le\ C_d\,\Theta_X(r).
+\]
+\end{theorem}
+
+The third result identifies the limit constants. A measurable function $A>0$ is regularly varying with index $\varrho\in\R$ if $A(xt)/A(t)\to x^\varrho$ as $t\to\infty$ for every $x>0$, and slowly varying if $\varrho=0$.
+
+\begin{theorem}\label{thm:limits}
+Let $q=d-1$, and let $X$ be integrable and bounded below.
+\begin{enumerate}
+\item[\textup{(i)}] We have $rD_X(r)\to\kappa_q\Var(X)$ in $[0,\infty]$, where $\kappa_q\in(0,\infty)$ is the constant in~\eqref{eq:old}.
+\item[\textup{(ii)}] If $\Var(X)=\infty$ and $V(r)=\E[(X-\E X)^2;|X-\E X|\le r]$ is slowly varying, then $rD_X(r)/V(r)\to\kappa_q$.
+\item[\textup{(iii)}] If $\Pb(X>r)$ is regularly varying with index $-b$, where $1<b<2$, then
+\[
+ \frac{D_X(r)}{r\,\Pb(X>r)}\ \longrightarrow\ \kappa_{q,b}\in(0,\infty),
+\]
+where $\kappa_{q,b}$ depends only on $q$ and $b$.
+\end{enumerate}
+\end{theorem}
+
+The constants are growth rates of an optimal switching problem. Attach to the rows $y\in\Z^q$ independent copies of a L\'evy process, collect the increments of the process of the row that is currently occupied, and pay $1$ for each unit step from a row to a neighbouring row. For $\kappa_q$ the L\'evy process is Brownian motion, and for $\kappa_{q,b}$ it is a centred stable process with downward jumps only. The precise definition is in Section~\ref{sec:switching}. For bounded $X$, part~(i) is~\cite[Theorem~1.1]{ShmShift}. The proof below covers this case again and does not use strong approximation. The bound $\kappa_q\ge1/2$ is also proved in~\cite{ShmShift}. In Section~\ref{sec:bounds} we prove that
+\[
+ \max\Big(1,\ \frac{\mathsf g_{2q}^2}4\Big)\ \le\ \kappa_q\ \le\ \Big(1+\sqrt{\tfrac12\log(2q)}\Big)^2 ,
+\]
+where $\mathsf g_k$ is the mean of the maximum of $k$ independent standard normal variables. Thus $1\le\kappa_1\le2.53$, and $\kappa_q/\log q\to\frac12$ as $q\to\infty$. The lower bound $1$ comes from last passage percolation among Brownian motions, whose growth rate is that of the largest eigenvalue of a random Hermitian matrix~\cite{Bar01,GTW01}. For the stable rows of case~\textup{(iii)} and fixed $q$, the constant $\kappa_{q,b}$ is of order $1/((b-1)(2-b))$ (Remark~\ref{rem:stable}).
+
+The functions $D_X$ also control the length of geodesics. For $r+X>0$ let $\pi_n(r)$ be a path from $0$ to $ne_1$ with the least passage time, chosen by a measurable rule if there are several, and let $|\pi_n(r)|$ be its number of edges.
+
+\begin{corollary}\label{cor:length}
+Let $X$ be nonconstant and as in part \textup{(i)} with $\Var(X)<\infty$, or as in part \textup{(ii)}, or as in part \textup{(iii)} of Theorem~\ref{thm:limits}. Put $b=2$ in the first two cases. Then
+\[
+ \lim_{r\to\infty}\ \liminf_{n\to\infty}\ \frac r{D_X(r)}\,\E\Big[\frac{|\pi_n(r)|}n-1\Big]
+ =\lim_{r\to\infty}\ \limsup_{n\to\infty}\ \frac r{D_X(r)}\,\E\Big[\frac{|\pi_n(r)|}n-1\Big]=b-1 .
+\]
+\end{corollary}
+
+For finite variance the excess length per unit distance is thus $\kappa_q\Var(X)r^{-2}(1+o(1))$. Krishnan, Rassoul-Agha and Sepp\"al\"ainen~\cite{KRS23} developed the duality between a shift of the weights and the length of geodesics. They assume a moment condition and a condition on the atom at the minimum. Then the asymptotic length per unit distance lies between the one-sided derivatives of the shape function with respect to the shift. As the shift tends to infinity these derivatives tend to the $\ell^1$ norm of the direction \cite[Theorems~2.3 and~2.17]{KRS23}. The difference quotients in the proof of the corollary give the rate of this convergence in the direction $e_1$, since $\mu_X$ is concave in $r$.
+
+\subsection{Ideas of the proofs}
+At a large shift every step costs about $r$, and a path to $ne_1$ makes hardly any steps that are not in the direction $e_1$. Keep only the edges by which the path first enters the levels $1,\dots,n$. The cost of the other edges is at least $r+\operatorname{ess\,inf}X$ times the transverse distance between successive kept edges, and $D_X(r)$ is squeezed between two values of a problem in which one collects independent rewards $\E X-X$ and pays a toll for each change of row. In~\cite{ShmShift} the toll was bounded above by means of the maximum of $X$. This is replaced here by an average. An optimal sequence of rows can be found from the edges in direction $e_1$ alone, and given these the transverse edges still have their mean cost.
+
+The rewards are bounded above but not below. A path chosen after the rewards are known avoids large losses, so an upper bound must not use a second moment of the losses. In Section~\ref{sec:upper} we cut each row into cells and count, in each cell, how often the partial sum rises by a fixed fraction of the toll. The reward that a path collects in a cell is bounded by this count, however often the path returns. The counts have geometric tails, and a sum over connected sets of cells gives an exponential moment for the optimal score. This yields Theorem~\ref{thm:order}, and it is the only estimate needed for Theorem~\ref{thm:limits}.
+
+For Theorem~\ref{thm:limits} the scores on a fixed scaled time interval converge to the scores of the limit problem. We deduce this from the one-dimensional limit theorem by restricting changes of row to a grid of times. With stable rows the difficulty is a large loss near a change of row. In a short time interval at most one of finitely many rows has such a loss, and a path that visits two rows can stay on the other one. To pass from finite intervals to $n\to\infty$ we sum over the positions of the path at the ends of long intervals of scaled length $\tau$, recorded with precision proportional to $\tau$. The number of positions then does not grow with $\tau$, and a law of large numbers for the limit problem suffices. No concentration inequality is used.
+
+Theorem~\ref{thm:compare} for equal means does not follow from these asymptotics. We use a coupling with $\E[X\mid Y]=Y$, due to Strassen, on every edge, as in~\cite{vdBK93}. Take a geodesic for the passage times $r+Y$. Van den Berg and Kesten modify the configuration near the geodesic, and usefulness guarantees that the geodesic meets many places where this can be done. Here the shift takes over this role. By Theorem~\ref{thm:order} most of the geodesic consists of straight segments of length $\ell\approx u\,r/\Theta_Y(r)$ with a small constant $u$. Along such a segment we compare the segment with the parallel one in the neighbouring row, which costs two more steps. Given all $Y$ variables, the difference of the two costs under $r+X$ has conditional mean at least $-4r$ in most places, and it fluctuates. A tilt of the conditional law of the indicators $\ind\{X>Y\}$ by an amount of order $r/\ell$ on each edge makes the detour profitable, and the price of the tilt is a factor $e^{-Cr^2/\ell}$. Replacing the segment by the cheaper of the two routes gives~\eqref{eq:gap}.
+
+\subsection{Related work}
+Gorski~\cite{Gor24} extended the comparison theorem of van den Berg and Kesten to graphs of strict polynomial growth and to bounded degree graphs that are quasi-isometric to trees, if they admit detours. For the first class the less variable law is assumed to be exponentially subcritical, which on $\Z^d$ is the condition of being useful. Jacquet~\cite[Theorem~1.7]{Jac23} removed the moment condition and allowed infinite passage times, for useful laws and all directions. In directions other than $e_1$ some condition on the atom is necessary: see the remarks in~\cite[Section~2.1]{Gor24}. For passage times that are $0$ with probability $\varepsilon$ and $1$ otherwise, Basdevant, Gou\'er\'e and Th\'eret~\cite{BaGT22} proved that the time constant in direction $z$ is $|z|_1-C(z)\varepsilon^{1/d_1(z)}+o(\varepsilon^{1/d_1(z)})$ as $\varepsilon\to0$, where $d_1(z)$ is the number of nonzero coordinates of $z$. This is an expansion near a constant passage time in which the perturbation is rare and not small. The survey~\cite[Remark~2.13]{ADH17} suggests that large deviation estimates for oriented percolation in higher dimensions, combined with the arguments of~\cite{Mar02}, might settle Question~3. We do not follow this route. The supremum of the Gaussian field of energies of paths with a given number of jumps among independent Brownian motions occurs in the analysis of the parabolic Anderson model. In that setting Cranston, Mountford and Shiga~\cite[Theorem~1.3]{CMS02} proved that the supremum over the paths with nearest-neighbour jumps that make $n$ jumps in $[0,n]$ grows like $\mathsf A_qn$ with a constant $\mathsf A_q\in(0,\infty)$, and that the Lyapunov exponent of the model, multiplied by the logarithm of the inverse diffusion constant, tends to $\mathsf A_q^2/4$ as the diffusion constant tends to $0$ \cite[Theorem~2.14]{CMS02}. The last limit is also in~\cite{CKM01}; see~\cite[Section~2.4]{CC13} for an account. By Remark~\ref{rem:pam}, $\kappa_q=\mathsf A_q^2/4$ for Brownian rows.
+
+Section~\ref{sec:projection} contains the reduction to the switching of rows and the lower bound in Theorem~\ref{thm:order}, and Section~\ref{sec:upper} the upper bound. Theorem~\ref{thm:compare} is proved in Section~\ref{sec:compare}, which uses only these two sections. The limit problem is studied in Section~\ref{sec:switching}, and Section~\ref{sec:limits} contains the proofs of Theorem~\ref{thm:limits} and Corollary~\ref{cor:length}, and Section~\ref{sec:bounds} the bounds for $\kappa_q$.
+
+\section{Reduction to the switching of rows}\label{sec:projection}
+
+Let $q=d-1$. We write the sites of $\Z^d$ as $(k,y)$ with $k\in\Z$ and $y\in\Z^q$, and call $k$ the \emph{level} and $y$ the \emph{row}. An edge from $(k,y)$ to $(k+1,y)$ is a \emph{forward edge}, and an edge between $(k,y)$ and $(k,z)$ with $|y-z|_1=1$ is a \emph{transverse edge}. Let $X$ be integrable, put $m=\E X$, and fix a number $a$ with $X\ge a$ almost surely. Let $X_e$ be independent copies of $X$ attached to the edges, and define the \emph{rewards}
+\[
+ \xi_{(k,y)}=m-X_e,\qquad e\text{ the edge from }(k,y)\text{ to }(k+1,y).
+\]
+They are independent and centred, and $\xi\le m-a$. Here and below $\xi$ without an index denotes a variable with the law of the rewards. For $t>0$, $n\ge1$ and a sequence $y_0,\dots,y_{n-1}\in\Z^q$, the \emph{transverse length} is
+\[
+ J=|y_0|_1+\sum_{k=1}^{n-1}|y_k-y_{k-1}|_1,
+\]
+and we set
+\begin{align}
+ H_n(t)&=\sup_{y_0,\dots,y_{n-1}}\Big[\sum_{k=0}^{n-1}\xi_{(k,y_k)}-t\,(J+|y_{n-1}|_1)\Big],\label{eq:Hn}\\
+ F_n(t)&=\sup_{y_0,\dots,y_{n-1}}\Big[\sum_{k=0}^{n-1}\xi_{(k,y_k)}-t\,J\Big].\label{eq:Fn}
+\end{align}
+We call $t$ the \emph{toll}. In $H_n$ the sequence has to return to row $0$, in $F_n$ its end is free, and $H_n\le F_n$. The sum over the row $0$ is one of the scores in~\eqref{eq:Hn}, and no score exceeds $n(m-a)$. So $H_n(t)$ is integrable with $0\le\E H_n(t)\le n(m-a)$. Two sequences can be joined, and the triangle inequality for $|\cdot|_1$ gives $\E H_{n+n'}(t)\ge\E H_n(t)+\E H_{n'}(t)$. Hence
+\begin{equation}\label{eq:h}
+ h(t)=\lim_{n\to\infty}\frac{\E H_n(t)}n=\sup_{n\ge1}\frac{\E H_n(t)}n\in[0,m-a]
+\end{equation}
+exists, and $h$ is nonincreasing.
+
+\begin{lemma}\label{lem:projection}
+If $r+a>0$, then $h(r+m)\le D_X(r)\le h(r+a)$.
+\end{lemma}
+
+\begin{proof}
+Let $T_n$ be the passage time from $0$ to $ne_1$ for the passage times $r+X_e$. Take any path from $0$ to $ne_1$. For $k=1,\dots,n$ the first visit of the path to level $k$ is made by a forward edge from level $k-1$. Keep these $n$ edges, and let $y_{k-1}$ be the row of the $k$-th one. They are passed in the order $k=1,\dots,n$. Between the $k$-th and the $(k+1)$-st kept edge the path makes at least $|y_k-y_{k-1}|_1$ transverse steps, before the first one at least $|y_0|_1$, and after the last one at least $|y_{n-1}|_1$. Each of these costs at least $r+a$, and all other steps have a nonnegative cost. So the cost of the path is at least
+\[
+ \sum_{k=0}^{n-1}\big(r+m-\xi_{(k,y_k)}\big)+(r+a)(J+|y_{n-1}|_1)\ \ge\ n(r+m)-H_n(r+a),
+\]
+also if the path leaves the slab between the levels $0$ and $n$. Hence $n(r+m)-\E T_n\le\E H_n(r+a)$, and the upper bound follows.
+
+For the lower bound consider $H_n(t)$ with $t=r+m>0$. The score of a sequence is at most $n(m-a)-t(J+|y_{n-1}|_1)$. The sequence that stays on row $0$ has the score $\sum_k\xi_{(k,0)}$, so only sequences with
+\[
+ t\,(J+|y_{n-1}|_1)\le n(m-a)-\sum_{k=0}^{n-1}\xi_{(k,0)}
+\]
+have to be considered. There are finitely many of them, the supremum is attained, and we choose a maximizing sequence $(y^*_k)$ by a fixed rule. Its total transverse length $J^*$, including the return to row $0$, is integrable by the last display. The sequence is a function of the forward edges between the levels $0$ and $n$. Join its forward edges by transverse edges, with $J^*$ transverse steps in total. This gives a path from $0$ to $ne_1$. The transverse edges are independent of the forward edges, so the conditional mean of the cost of each transverse step is $r+m$. Therefore
+\[
+ \E T_n\ \le\ \E\Big[\sum_{k=0}^{n-1}\big(r+m-\xi_{(k,y^*_k)}\big)+(r+m)J^*\Big]=n(r+m)-\E H_n(r+m).
+\]
+Divide by $n$ and let $n\to\infty$.
+\end{proof}
+
+The next lemma uses only the row $0$ and one neighbouring row.
+
+\begin{lemma}\label{lem:lower}
+For every $t>0$ we have $h(t)\ge\frac18\,\Theta_X(t)$.
+\end{lemma}
+
+\begin{proof}
+Restrict the sequences in~\eqref{eq:Hn} to row $0$ and the row $f=(1,0,\dots,0)\in\Z^q$. Let $U_k$ be the largest score that can be reached on the levels $0,\dots,k-1$ if the current row is then $0$, and $U'_k$ the same quantity for the row $f$, where changes of row are allowed before the first and after the last reward and each costs $t$. Thus $U_0=0$, $U'_0=-t$, and with $\xi=\xi_{(k,0)}$ and $\xi'=\xi_{(k,f)}$
+\[
+ U_{k+1}=\max(U_k+\xi,\,U'_k+\xi'-t),\qquad U'_{k+1}=\max(U'_k+\xi',\,U_k+\xi-t).
+\]
+Put $\delta_k=U_k-U'_k\in[-t,t]$ and $\Delta_k=\xi-\xi'$. The variable $\Delta_k$ is symmetric, has the law of $X-X'$, and is independent of $\delta_k$. We have
+\[
+ \delta_{k+1}=\max(-t,\min(t,\delta_k+\Delta_k)),\qquad
+ U_{k+1}+U'_{k+1}=U_k+U'_k+\xi+\xi'+O_k,
+\]
+where $O_k=(|\delta_k+\Delta_k|-t)_+$. Since $H_n(t)\ge U_n\ge\frac12(U_n+U'_n)-\frac t2$,
+\begin{equation}\label{eq:mid}
+ \E H_n(t)\ge-t+\frac12\sum_{k=0}^{n-1}\E O_k .
+\end{equation}
+Let $\Phi(x)=x^2$ for $|x|\le2t$ and $\Phi(x)=4t|x|-4t^2$ for $|x|>2t$. This function is even, convex and continuously differentiable with $|\Phi'|\le4t$. Fix $\delta\in[-t,t]$ and put $g(s)=\frac12[\Phi(\delta+s)+\Phi(\delta-s)]-\Phi(\delta)$. For $0\le s\le t$ we have $g(s)=s^2$. As $g$ is convex, $g(s)\ge t^2+2t(s-t)\ge ts$ for $s\ge t$. By the symmetry of $\Delta_k$,
+\[
+ \E[\Phi(\delta_k+\Delta_k)-\Phi(\delta_k)\mid\delta_k]=\E[g(|\Delta_k|)\mid\delta_k]\ge\E\min(\Delta_k^2,t|\Delta_k|)=t\,\Theta_X(t).
+\]
+Moreover $\Phi(\delta_{k+1})\ge\Phi(\delta_k+\Delta_k)-4tO_k$. Summing over $k$ and using $0\le\Phi(\delta_n)\le t^2$ we get
+\[
+ t^2\ \ge\ \E\Phi(\delta_n)-\E\Phi(\delta_0)\ \ge\ n\,t\,\Theta_X(t)-4t\sum_{k=0}^{n-1}\E O_k .
+\]
+Insert this lower bound for $\sum_k\E O_k$ in~\eqref{eq:mid}, divide by $n$ and let $n\to\infty$.
+\end{proof}
+
+\section{Upper bounds for the optimal score}\label{sec:upper}
+
+For $t>0$ put
+\begin{equation}\label{eq:gamma}
+ \gamma(t)=\E\min\Big(\frac{\xi^2}{t^2},\frac{|\xi|}t\Big).
+\end{equation}
+By dominated convergence $t\gamma(t)\to0$ as $t\to\infty$. This function is related to $\Theta_X$ as follows.
+
+\begin{lemma}\label{lem:sym}
+For all $t>0$ we have $t\,\gamma(t)\le2\,\Theta_X(t)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Psi(s)=s^2/t$ for $|s|\le t$ and $\Psi(s)=2|s|-t$ for $|s|>t$. This function is convex, and $\min(s^2/t,|s|)\le\Psi(s)\le2\min(s^2/t,|s|)$. Let $\xi'$ be an independent copy of $\xi$. Since $\E\xi'=0$, Jensen's inequality for the conditional expectation given $\xi$ gives $\E\Psi(\xi)\le\E\Psi(\xi-\xi')$. The left side is at least $t\gamma(t)$ and the right side is at most $2\Theta_X(t)$.
+\end{proof}
+
+Let $S_i=\zeta_1+\dots+\zeta_i$, $S_0=0$, where $\zeta_1,\zeta_2,\dots$ are independent copies of $\xi$.
+
+\begin{lemma}\label{lem:max}
+For $0<\varepsilon\le1$, $t>0$ and $\ell\ge1$,
+\[
+ \Pb\Big(\max_{0\le i\le\ell}|S_i|\ge\varepsilon t\Big)\le\frac{4\ell\,\gamma(t)}{\varepsilon^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\zeta'_i=\zeta_i\ind\{|\zeta_i|\le t\}$ and $\zeta''_i=\zeta_i-\zeta_i'$. As $\E\zeta'_i+\E\zeta''_i=0$, the sum $S_i$ is the sum of the centred sums $S'_i$ and $S''_i$ formed with $\zeta'-\E\zeta'$ and $\zeta''-\E\zeta''$. Kolmogorov's inequality gives $\Pb(\max|S'_i|\ge\varepsilon t/2)\le4\ell\,\E[\xi^2;|\xi|\le t]/(\varepsilon t)^2$. The expectation of $\max|S''_i|$ is at most $2\ell\,\E[|\xi|;|\xi|>t]$, and Markov's inequality gives $\Pb(\max|S''_i|\ge\varepsilon t/2)\le4\ell\,\E[|\xi|;|\xi|>t]/(\varepsilon t)$. Add the two bounds and use $\varepsilon\le1$.
+\end{proof}
+
+For $\omega>0$ let $\mathsf p_\ell(\omega)$ be the probability that $S_j-S_i\ge\omega$ for some $0\le i\le j\le\ell$. We count rises of this size one after the other, and write $\#E$ for the number of elements of a finite set $E$. Put $\varsigma_0=0$ and
+\[
+ \varsigma_{i+1}=\min\{j>\varsigma_i:\ S_j-\min_{\varsigma_i\le i'\le j}S_{i'}\ge\omega\},\qquad \mathsf N_\ell(\omega)=\#\{i\ge1:\varsigma_i\le\ell\}.
+\]
+
+\begin{lemma}\label{lem:count}
+\textup{(a)} $\Pb(\mathsf N_\ell(\omega)\ge k)\le\mathsf p_\ell(\omega)^k$ for $k\ge0$.
+
+\textup{(b)} Suppose that $\xi\le\omega$ almost surely. Then almost surely, for all $0\le i<j\le\ell$,
+\[
+ S_j-S_i\le2\omega\,\big(1+\#\{i'\ge1:\ i<\varsigma_{i'}\le j\}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+(a) The $\varsigma_i$ are stopping times. If $\varsigma_{k-1}\le\ell$, then $\varsigma_k\le\ell$ requires a rise of size at least $\omega$ in the increments after $\varsigma_{k-1}$ and up to $\ell$. These are independent of the past, and there are at most $\ell$ of them. So the conditional probability is at most $\mathsf p_\ell(\omega)$, and the claim follows by induction.
+
+(b) Let $\varsigma<\varsigma'<\cdots<\varsigma^{(k)}$ be the times $\varsigma_{i'}$ in $(i,j]$, and suppose first that $k\ge1$. The last time $\varsigma_{i'}\le i$ and the definition of the next one show that $S_{\varsigma-1}-S_i<\omega$, hence $S_\varsigma-S_i<2\omega$ because the increments are at most $\omega$. In the same way the rise between two successive times is less than $2\omega$, and $S_j-S_{\varsigma^{(k)}}<\omega$. If $k=0$, then $S_j-S_i<\omega$. Add these bounds.
+\end{proof}
+
+Cut each row into \emph{cells} of $\ell$ consecutive levels: the cell $(i,y)\in\Z\times\Z^q$ consists of the sites $(k,y)$ with $i\ell\le k<(i+1)\ell$. For this purpose the rewards are defined for all $k\in\Z$. Two cells are neighbours if their indices are nearest neighbours in $\Z^d$. A connected set of $s$ cells that contains a given cell can be explored by a closed nearest-neighbour walk of $2(s-1)$ steps, so the number of such sets is at most
+\begin{equation}\label{eq:animals}
+ G^s,\qquad G=4d^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:exp}
+Let $0<c\le1$, $t>0$, $\lambda\ge4\log(2G)/c$ and $\ell\ge1$. Suppose that
+\begin{equation}\label{eq:expcond}
+ \xi\le ct/8\quad\text{almost surely, and}\qquad \mathsf p_\ell(ct/8)\le\tfrac12e^{-\lambda c/4}.
+\end{equation}
+Let $n\ge1$, $j\ge0$ and $K=\lceil n/\ell\rceil$, and let $Y_{n,j}$ be the supremum in $F_n(ct)$ restricted to sequences of transverse length $J=j$. Then
+\[
+ \E\exp\Big(\frac{\lambda\,Y_{n,j}}t\Big)\le\exp\Big(\frac{\lambda c\,(K-j)}2\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\omega=ct/8$, and let $\mathsf N(x)$ be the number $\mathsf N_\ell(\omega)$ formed with the $\ell$ rewards of the cell $x$. The variables $\mathsf N(x)$ are independent. By~\eqref{eq:expcond} and Lemma~\ref{lem:count}(a),
+\begin{equation}\label{eq:Nexp}
+ \E e^{\lambda c\mathsf N(x)/4}\le\sum_{k\ge0}e^{\lambda ck/4}\,\Pb(\mathsf N(x)\ge k)\le\sum_{k\ge0}2^{-k}=2 .
+\end{equation}
+Consider a sequence $y_0,\dots,y_{n-1}$ of transverse length $j$. Follow the levels in increasing order. At a level where the row changes we move from the old row to the new one along $\Z^q$ by nearest-neighbour steps. If this level is the first one of a cell, we pass to the next cell in the old row before we change the row. The path of cells obtained in this way starts at the cell $(0,0)$ and makes $K-1+j$ steps. Hence the cells that it meets form a connected set of at most $K+j$ cells, which contains $(0,0)$.
+
+The levels at which the sequence stays in one row and in one cell form at most $K+j$ intervals. By Lemma~\ref{lem:count}(b) the reward collected in such an interval is at most $2\omega$ times one plus the number of times $\varsigma_{i'}$ of the cell that lie in the interval. For different intervals in the same cell these are different times. So the score is at most
+\[
+ 2\omega(K+j)+2\omega\max_{\mathcal C}\sum_{x\in\mathcal C}\mathsf N(x)-ctj,
+\]
+where $\mathcal C$ runs over the connected sets of exactly $K+j$ cells that contain $(0,0)$. Since $2\omega/t=c/4$, \eqref{eq:animals} and~\eqref{eq:Nexp} give
+\[
+ \E e^{\lambda Y_{n,j}/t}\le e^{\lambda c(K+j)/4-\lambda cj}\,(2G)^{K+j}\le e^{\lambda c(K+j)/2-\lambda cj},
+\]
+where the last step uses $\log(2G)\le\lambda c/4$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+If $t\ge8(m-a)$ and $\gamma(t)\le2^{-12}G^{-1}$, then $h(t)\le2^{12}G\,t\,\gamma(t)$.
+\end{proposition}
+
+\begin{proof}
+If $\gamma(t)=0$, then $\xi=0$ and $h=0$. Otherwise put $c=1$, $\lambda=4\log(2G)$ and $\ell=\lfloor2^{-12}G^{-1}\gamma(t)^{-1}\rfloor\ge1$. If $S_j-S_i\ge t/8$ for some $i\le j\le\ell$, then $|S_i|\ge t/16$ or $|S_j|\ge t/16$. By Lemma~\ref{lem:max},
+\[
+ \mathsf p_\ell(t/8)\le2^{10}\,\ell\,\gamma(t)\le\frac1{4G}=\tfrac12e^{-\lambda/4}.
+\]
+So Lemma~\ref{lem:exp} applies. As $H_n(t)\le F_n(t)=\sup_jY_{n,j}$, Jensen's inequality gives
+\[
+ \frac{\E H_n(t)}t\le\frac1\lambda\log\sum_{j\ge0}\E e^{\lambda Y_{n,j}/t}\le\frac K2+\frac1\lambda\log\frac1{1-e^{-\lambda/2}} .
+\]
+Divide by $n$ and let $n\to\infty$. This gives $h(t)\le t/(2\ell)$, and $\ell\ge2^{-13}G^{-1}\gamma(t)^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Note that $\Theta_X$ is nonincreasing, $\Theta_X(r/2)\le2\Theta_X(r)$ and $\Theta_X(2r)\ge\frac12\Theta_X(r)$. Let $r$ be so large that $r\ge2|a|+2|m|$, and that $t=r+a$ satisfies the hypotheses of Proposition~\ref{prop:upper}. By Lemmas~\ref{lem:projection} and~\ref{lem:sym} and Proposition~\ref{prop:upper},
+\[
+ D_X(r)\le h(r+a)\le2^{13}G\,\Theta_X(r+a)\le2^{13}G\,\Theta_X(r/2)\le2^{14}G\,\Theta_X(r).
+\]
+In the other direction, Lemmas~\ref{lem:projection} and~\ref{lem:lower} give
+\[
+ D_X(r)\ge h(r+m)\ge\tfrac18\Theta_X(r+m)\ge\tfrac18\Theta_X(2r)\ge\tfrac1{16}\Theta_X(r).
+\]
+So the theorem holds with $C_d=2^{14}G=2^{16}d^2$.
+\end{proof}
+
+\section{Strict comparison}\label{sec:compare}
+
+In this section we prove Theorem~\ref{thm:compare}. Let $X$ and $Y$ satisfy its hypotheses. The identity is increasing and concave, so $\E X\le\E Y$.
+
+Suppose first that $\E X<\E Y$. Then $\mu_X(r)\le r+\E X$, while $\mu_Y(r)=r+\E Y-D_Y(r)$ with $D_Y(r)\to0$ by Theorem~\ref{thm:order}. This proves the claim. Suppose next that $\E X=\E Y$ and that $Y$ is constant. Then $\mu_Y(r)=r+\E X$, and $\mu_Y(r)-\mu_X(r)=D_X(r)\ge\frac1{16}\Theta_X(r)>0$ for large $r$, because $X$ is not constant. For the rest of the section
+\[
+ \E X=\E Y=:m,\qquad Y\text{ is not constant.}
+\]
+Then $r\Theta_Y(r)$ is positive and nondecreasing in $r$, so $\Theta_Y(r)\ge c/r$ for $r\ge1$ with some $c>0$.
+
+\subsection{The coupling}
+By \cite[Theorem~2.6]{vdBK93}, which goes back to Strassen~\cite[Theorem~9]{Str65}, there is a coupling of $X$ and $Y$ with $\E[X\mid Y]\le Y$. Both variables have mean $m$, so
+\begin{equation}\label{eq:mart}
+ \E[X\mid Y]=Y\qquad\text{almost surely.}
+\end{equation}
+Fix a regular conditional law of $X$ given $Y$, and define
+\[
+ v(y)=\E[(X-Y)_+\mid Y=y],\qquad p(y)=\Pb(X>Y\mid Y=y).
+\]
+If $v(Y)=0$ almost surely, then $X\le Y$ almost surely, and $X=Y$ almost surely since the means agree. This is excluded. So $v(Y)>0$ with positive probability. If $v(y)>0$, then $p(y)>0$, and by~\eqref{eq:mart} also $p(y)<1$, up to a null set of values $y$. We can therefore choose $v_0>0$ and $\alpha_1<\infty$ such that the set
+\[
+ B=\Big\{y:\ v(y)\ge v_0,\ 0<p(y)<1,\ \alpha(y)\le\alpha_1\Big\},\qquad \alpha(y)=\frac{v(y)}{p(y)(1-p(y))},
+\]
+satisfies $p_0:=\Pb(Y\in B)>0$. Let $\chi=\ind\{X>Y\}$. For $y\in B$ we have
+\begin{equation}\label{eq:chi}
+ \E[X\mid Y=y,\chi]=y+\alpha(y)\,(\chi-p(y)).
+\end{equation}
+Indeed, given $Y=y$ the variable $X-y$ has mean $0$ and its positive part has mean $v(y)$. So its conditional mean is $v(y)/p(y)$ on $\{\chi=1\}$ and $-v(y)/(1-p(y))$ on $\{\chi=0\}$.
+
+Let $(X_e,Y_e)$ be independent copies of this pair for all edges $e$, and let $\cY$ be the $\sigma$-field generated by all $Y_e$. Let $a$ be a lower bound for $X$ and $Y$, and let $r+a>0$. We write $T_n^X$ and $T^Y_n$ for the passage times from $0$ to $ne_1$ with passage times $r+X_e$ and $r+Y_e$. As every step costs at least $r+a$, there is a path $\pi_n$ from $0$ to $ne_1$ with cost $T^Y_n$. We choose it by a fixed rule as a function of the variables $Y_e$. It visits no site twice. Let $R_n=|\pi_n|-n$ be its number of excess steps.
+
+\begin{lemma}\label{lem:excess}
+For $r/2+a>0$ we have $\displaystyle\limsup_{n\to\infty}\frac{\E R_n}n\le\frac{2D_Y(r/2)}r$.
+\end{lemma}
+
+\begin{proof}
+With the passage times $r/2+Y_e$ the path $\pi_n$ has the cost $T^Y_n-\frac r2|\pi_n|$. Take expectations, divide by $n$ and let $n\to\infty$. This gives
+\[
+ \frac r2\limsup_{n\to\infty}\frac{\E|\pi_n|}n\le\mu_Y(r)-\mu_Y(r/2)=\frac r2-D_Y(r)+D_Y(r/2)\le\frac r2+D_Y(r/2).\qedhere
+\]
+\end{proof}
+
+\subsection{Cells and good cells}
+Let $G$ be the constant in~\eqref{eq:animals} and $C_d$ the one in Theorem~\ref{thm:order}. Put
+\begin{equation}\label{eq:u}
+ p_*=(2G)^{-2^{d+4}},\qquad u=\min\Big(\frac1{2^9C_d},\,\frac{p_*}{2^8}\Big),\qquad \ell=\Big\lceil\frac{u\,r}{\Theta_Y(r)}\Big\rceil .
+\end{equation}
+Since $\Theta_Y(r)\to0$ and $\Theta_Y(r)\ge c/r$, we have $\ell/r\to\infty$ as $r\to\infty$, and for large $r$
+\begin{equation}\label{eq:ell}
+ \frac{ur}{\Theta_Y(r)}\le\ell\le\frac{2ur}{\Theta_Y(r)} .
+\end{equation}
+For $(k,y)\in\Z\times\Z^q$ let $I_{k,y}$ be the set of the $\ell$ forward edges of the straight segment from $(k\ell,y)$ to $((k+1)\ell,y)$. With $f=(1,0,\dots,0)\in\Z^q$, the \emph{detour} of this segment goes from $(k\ell,y)$ to $(k\ell,y+f)$, then along the edges of $I_{k,y+f}$, and then from $((k+1)\ell,y+f)$ to $((k+1)\ell,y)$. Let $I^*_{k,y}$ be the set consisting of its two transverse edges. We call the index $(k,y)$ a cell, as in Section~\ref{sec:upper}. The cell is \emph{good} if
+\begin{enumerate}
+\item[(G1)] at least $p_0\ell/2$ edges $e\in I_{k,y}$ have $Y_e\in B$,
+\item[(G2)] $\displaystyle\sum_{e\in I_{k,y+f}}Y_e-\sum_{e\in I_{k,y}}Y_e\le r$,
+\item[(G3)] $\displaystyle\sum_{e\in I^*_{k,y}}Y_e\le r$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:good}
+For all sufficiently large $r$ a cell is bad, that is, not good, with probability at most $p_*$. For such $r$ and every $s\ge1$, the probability that there is a connected set of $s$ cells that contains the cell $(0,0)$ and at least $s/8$ bad cells is at most $(2G)^{-s}$.
+\end{lemma}
+
+\begin{proof}
+The probability that (G1) fails tends to $0$ as $\ell\to\infty$ by the law of large numbers, and the probability that (G3) fails tends to $0$ since the two variables $Y_e$ have a fixed law. If (G2) fails, then for one of the two rows the sum of the $\ell$ centred variables $m-Y_e$ has modulus at least $r/2$. Let $\gamma_Y$ be the function~\eqref{eq:gamma} for $\xi=m-Y$. By Lemmas~\ref{lem:max} and~\ref{lem:sym} with $\varepsilon=\frac12$ and by~\eqref{eq:ell} this has probability at most
+\[
+ 2\cdot16\,\ell\,\gamma_Y(r)\le32\cdot\frac{2ur}{\Theta_Y(r)}\cdot\frac{2\Theta_Y(r)}r=2^7u\le\frac{p_*}2 .
+\]
+This proves the first claim.
+
+Whether $(k,y)$ is good depends only on the edges in $I_{k,y}\cup I_{k,y+f}\cup I^*_{k,y}$. For two different cells whose indices agree modulo $2$ in every coordinate these sets are disjoint. So the $2^d$ residue classes modulo $2$ consist of independent cells. If a set of $s$ cells contains at least $s/8$ bad ones, then one class contains at least $s2^{-d-3}$ of them. There are at most $G^s$ connected sets of $s$ cells containing $(0,0)$ and at most $2^s$ subsets of each. Hence the probability in question is at most
+\[
+ G^s\,2^s\,p_*^{\,s2^{-d-3}}=(2G)^{s-2s}.\qedhere
+\]
+\end{proof}
+
+\subsection{The gain in one good cell}
+For a cell $(k,y)$ let
+\[
+ W_{k,y}=\sum_{e\in I_{k,y}}(r+X_e)-\sum_{e\in I_{k,y+f}\cup I^*_{k,y}}(r+X_e)
+\]
+be the amount by which the detour is cheaper than the straight segment for the passage times $r+X_e$.
+
+\begin{lemma}\label{lem:gain}
+There is a constant $C<\infty$, which depends only on the laws of $X$ and $Y$ and on $d$, such that for all large $r$, on the event that $(k,y)$ is good,
+\[
+ \E\big[(W_{k,y})_+\mid\cY\big]\ \ge\ \frac r8\,e^{-Cr\Theta_Y(r)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the values of all $Y_e$ such that the cell is good, and write $\Pb$ and $\E$ for the conditional law given these values. Let $I'$ be the set of the edges $e\in I_{k,y}$ with $Y_e\in B$, and $\chi_e=\ind\{X_e>Y_e\}$ for $e\in I'$. The variables $\chi_e$ are independent, with $\Pb(\chi_e=1)=p(Y_e)$. The edges in $I'$ do not belong to the detour. By~\eqref{eq:mart} and~\eqref{eq:chi} the conditional mean of $W_{k,y}$ given $(\chi_e)_{e\in I'}$ is
+\[
+ \Sigma+\sum_{e\in I_{k,y}}Y_e-\sum_{e\in I_{k,y+f}\cup I^*_{k,y}}Y_e-2r,\qquad \Sigma:=\sum_{e\in I'}\alpha(Y_e)\,(\chi_e-p(Y_e)).
+\]
+By (G2) and (G3) it is at least $\Sigma-4r$. Jensen's inequality gives
+\begin{equation}\label{eq:Sigma}
+ \E(W_{k,y})_+\ \ge\ \E(\Sigma-4r)_+\ \ge\ r\,\Pb(\Sigma\ge5r).
+\end{equation}
+
+We bound the last probability from below by a change of measure. Put
+\[
+ \delta=\frac2{v_0p_0}\Big(\frac{5r}\ell+\frac{2\alpha_1}{\sqrt\ell}\Big),\qquad
+ \Lambda=\prod_{e\in I'}\big(1+\delta(\chi_e-p(Y_e))\big).
+\]
+For large $r$ we have $\delta\le1$, since $\ell/r\to\infty$. Then $\Lambda>0$ and $\E\Lambda=1$. Let $\Pt$ be the probability measure with density $\Lambda$ with respect to $\Pb$, and $\Et$ its expectation. Under $\Pt$ the $\chi_e$ are independent, and $\chi_e-p(Y_e)$ has the mean $\delta\,p(Y_e)(1-p(Y_e))$. By the definitions of $\alpha$ and $B$ and by (G1),
+\[
+ \Et\,\Sigma=\delta\sum_{e\in I'}v(Y_e)\ge\delta\,v_0\,\frac{p_0\ell}2=5r+2\alpha_1\sqrt\ell .
+\]
+Each summand of $\Sigma$ takes two values at distance at most $\alpha_1$, so the variance of $\Sigma$ under $\Pt$ is at most $\alpha_1^2\ell$. Chebyshev's inequality gives $\Pt(\Sigma<5r)\le\frac14$. Moreover,
+\[
+ \Et\,\Lambda=\E\Lambda^2=\prod_{e\in I'}\big(1+\delta^2p(Y_e)(1-p(Y_e))\big)\le e^{\delta^2\ell/4},
+\]
+so $\Pt(\Lambda>4e^{\delta^2\ell/4})\le\frac14$ by Markov's inequality. Therefore
+\[
+ \Pb(\Sigma\ge5r)=\Et\big[\Lambda^{-1};\Sigma\ge5r\big]\ge\tfrac14e^{-\delta^2\ell/4}\,\Pt\big(\Sigma\ge5r,\ \Lambda\le4e^{\delta^2\ell/4}\big)\ge\tfrac18e^{-\delta^2\ell/4}.
+\]
+Finally, by~\eqref{eq:ell},
+\[
+ \delta^2\ell\le\frac8{v_0^2p_0^2}\Big(\frac{25r^2}\ell+4\alpha_1^2\Big)\le\frac8{v_0^2p_0^2}\Big(\frac{25}u\,r\Theta_Y(r)+4\alpha_1^2\Big),
+\]
+and $r\Theta_Y(r)$ is bounded away from $0$ for $r\ge1$. So the right-hand side is at most $4C\,r\Theta_Y(r)$ for a suitable $C$. Insert this in~\eqref{eq:Sigma}.
+\end{proof}
+
+\subsection{Conclusion}
+Let $r$ be so large that \eqref{eq:ell}, Lemmas~\ref{lem:good} and~\ref{lem:gain} and the upper bound $D_Y(r/2)\le C_d\Theta_Y(r/2)\le2C_d\Theta_Y(r)$ hold. Let $n=N\ell$ with $N\to\infty$. By Lemma~\ref{lem:excess}, \eqref{eq:ell} and~\eqref{eq:u},
+\[
+ \limsup_{N\to\infty}\frac{\E R_n}N\le\ell\cdot\frac{4C_d\Theta_Y(r)}r\le8C_du\le\frac1{64}.
+\]
+So $\E R_n\le N/32$ for large $N$, and by Markov's inequality
+\begin{equation}\label{eq:Rn}
+ \Pb(R_n>N/4)\le\tfrac18 .
+\end{equation}
+
+Cut $\pi_n$ at its first visits to the levels $k\ell$, $0\le k\le N$. This gives $N$ segments that follow one another, and possibly a last piece. The $k$-th segment, from the level $k\ell$ to the level $(k+1)\ell$, has at least $\ell$ steps. If it has exactly $\ell$ steps, then all of them are in the direction $e_1$, and the segment is $I_{k,y}$ for some row $y$. We then call it straight. Every other segment contains at least one excess step, so at least $N-R_n$ segments are straight.
+
+A straight segment is good if its cell is good. To count these, map each site $(k',y)$ of $\pi_n$ to the cell $(\lfloor k'/\ell\rfloor,y)$. A step of the path leads to the same cell or to a neighbouring one, so the cells that are met form a connected set, which contains $(0,0)$. The number of steps that change the cell is at most the number of transverse steps plus the number of changes of the first index. The first index changes from $0$ to $N$ in steps of $\pm1$, and each decrease uses a backward step of the path. So if $\pi_n$ has $j$ transverse and $i$ backward steps, the cell changes at most $j+N+2i=N+R_n$ times. On the event $\{R_n\le N/4\}$ the cells that are met are thus contained in a connected set of exactly $s=1+N+\lfloor N/4\rfloor$ cells. By Lemma~\ref{lem:good}, outside an event of probability at most $(2G)^{-s}$, fewer than $s/8\le N/4$ of these are bad. Straight segments with different $k$ belong to different cells. Together with~\eqref{eq:Rn} it follows that for large $N$, with probability at least $\frac34$, at least
+\[
+ \frac{3N}4-\frac N4=\frac N2
+\]
+segments are straight and good. Let $K_n$ be the number of straight good segments. Then $\E K_n\ge\frac38N$.
+
+Now replace each straight good segment of $\pi_n$ by its detour if the detour is cheaper for the passage times $r+X_e$, that is, if $W_{k,y}>0$. The result is a path from $0$ to $ne_1$, possibly with repeated sites, and the passage times are positive, so
+\[
+ T^X_n\le\sum_{e\in\pi_n}(r+X_e)-\sum(W_{k,y})_+,
+\]
+where the last sum is over the straight good segments. The path $\pi_n$ and the set of its straight good segments are functions of the $Y_e$. By~\eqref{eq:mart} the conditional mean of the first sum given $\cY$ is $T^Y_n$. By Lemma~\ref{lem:gain},
+\[
+ \E T^X_n\le\E T^Y_n-\frac{3N}8\cdot\frac r8\,e^{-Cr\Theta_Y(r)} .
+\]
+Divide by $n=N\ell$ and let $N\to\infty$. As $r/\ell\ge\Theta_Y(r)/(2u)$ by~\eqref{eq:ell}, this gives
+\[
+ \mu_Y(r)-\mu_X(r)\ge\frac{3r}{64\,\ell}\,e^{-Cr\Theta_Y(r)}\ge\frac3{128u}\,\Theta_Y(r)\,e^{-Cr\Theta_Y(r)} ,
+\]
+which is~\eqref{eq:gap}. The right-hand side is positive because $Y$ is not constant. This completes the proof of Theorem~\ref{thm:compare}.\qed
+
+\begin{remark}\label{rem:sizes}
+Let $\E X=\E Y$ and $\Var(Y)<\infty$. Then Theorem~\ref{thm:limits}(i) gives more than~\eqref{eq:gap}, namely $r(\mu_Y(r)-\mu_X(r))\to\kappa_q(\Var(X)-\Var(Y))$. The limit lies in $(0,\infty]$, since $\Var(X)-\Var(Y)=\E(X-Y)^2$ in the coupling~\eqref{eq:mart} if $\Var(X)<\infty$. The bound~\eqref{eq:gap} is of interest when $\Var(Y)=\infty$. If $\Pb(Y>x)$ is regularly varying with index $-b$, $1<b<2$, then $r\Theta_Y(r)$ is of the order of $r^2\Pb(Y>r)$, by Theorems~\ref{thm:order} and~\ref{thm:limits}(iii), and the bound is $\exp(-r^{2-b+o(1)})$. If $x^2\Pb(Y>x)$ tends to a positive constant, then $r\Theta_Y(r)$ is of order $\log r$, and the bound is a negative power of $r$.
+\end{remark}
+
+\section{The limit problem}\label{sec:switching}
+
+\subsection{Hypotheses}\label{ss:hyp}
+In this section $\xi=m-X$ as in Section~\ref{sec:projection}, $\gamma$ is the function in~\eqref{eq:gamma}, and we assume the following. There are $b\in(1,2]$, a function $A$ that is regularly varying with index $b$, and a function $\psi:\R\to\mathbb C$ such that $e^\psi$ is the characteristic function of an infinitely divisible law that is not concentrated at a point, and
+\begin{align}
+ \Gamma:=\limsup_{t\to\infty}A(t)\gamma(t)&<\infty,\label{eq:H1}\\
+ \lim_{t\to\infty}A(t)\big(\E e^{i\zeta\xi/t}-1\big)&=\psi(\zeta)\qquad\text{for all }\zeta\in\R.\label{eq:H2}
+\end{align}
+Let $L=(L(s))_{s\ge0}$ be the L\'evy process with $L(0)=0$ and $\E e^{i\zeta L(s)}=e^{s\psi(\zeta)}$, with right-continuous paths. Let $S_n$ be the sum of $n$ independent copies of $\xi$. If $n=n(t)$ and $n(t)/A(t)\to s$, then \eqref{eq:H2} gives $\E e^{i\zeta S_n/t}\to e^{s\psi(\zeta)}$, that is,
+\begin{equation}\label{eq:onedim}
+ \frac{S_{n(t)}}t\longrightarrow L(s)\qquad\text{in law.}
+\end{equation}
+
+Replacing $t$ by $t/x$ in~\eqref{eq:H2} we see that $\psi(x\zeta)=x^b\psi(\zeta)$ for $x>0$. Hence, for every $x>0$,
+\begin{equation}\label{eq:selfsim}
+ \big(L(x^bs)\big)_{s\ge0}\quad\text{and}\quad\big(xL(s)\big)_{s\ge0}\quad\text{have the same law.}
+\end{equation}
+The decomposition in the proof of Lemma~\ref{lem:max} gives $\E|S_n|\le t\,[(n\gamma(t))^{1/2}+2n\gamma(t)]$. By~\eqref{eq:H1}, \eqref{eq:onedim} and Fatou's lemma $L(s)$ is integrable. Since $\psi(\zeta)=O(|\zeta|^b)$ as $\zeta\to0$ and $b>1$, its mean is $0$.
+
+\subsection{Paths of rows}
+Let $(L_y)_{y\in\Z^q}$ be independent copies of $L$. A \emph{row path} on $[0,\tau]$ is a right-continuous step function $y:[0,\tau)\to\Z^q$ with finitely many jumps. Its \emph{reward} is the sum of $L_{z}(s')-L_{z}(s)$ over the maximal intervals $[s,s')$ on which $y$ is constant, where $z$ is the value on the interval. Its \emph{transverse length} $J$ is $|y(0)|_1$ plus the sum of $|y(s)-y(s-)|_1$ over the jump times $s\in(0,\tau)$. For $c>0$ let
+\[
+ \cF_c(\tau)=\sup_y\big[\text{reward}-cJ\big],\qquad \cH_c(\tau)=\sup_y\big[\text{reward}-c\,(J+|y(\tau-)|_1)\big].
+\]
+In both problems the path starts from row $0$, and in $\cH_c$ it has to return there. We also use the restricted suprema
+\[
+ \cF_c^{M}(\tau;i,j),\qquad \cH^M_c(\tau;i,j)
+\]
+over the row paths that jump only at the times $g\tau/M$, $0<g<M$, and whose transverse length, in the case of $\cH$ including the return $|y(\tau-)|_1$, lies in $(i,j]$. The rows of such a path lie in the finite set $\{|y|_1\le j\}$. We write $\cF_c(\tau;i,j)$ if the jump times are not restricted, and we put $\sup\emptyset=-\infty$.
+
+If the jump times of a row path are rounded up to the next multiple of $2^{-k}\tau$, the jump times stay different for large $k$, and the reward converges as $k\to\infty$ by right-continuity. Since the grids for $M=2^k$ are nested,
+\begin{equation}\label{eq:dyadic}
+ \cF_c^{2^k}(\tau;i,j)\uparrow\cF_c(\tau;i,j)\qquad(k\to\infty),
+\end{equation}
+and the same holds for $\cH$. In particular these suprema are random variables, and only the increments of $L_y$ over dyadic intervals enter.
+
+\begin{remark}
+If a row has a large negative jump at time $s$, a row path can leave this row just before $s$ and return just after $s$ at the cost $2c$. So, almost surely, the suprema $\cF_c(\tau)$ and $\cH_c(\tau)$ do not change if the jumps of all $L_y$ below $-2c$ are replaced by jumps of size $-2c$.
+\end{remark}
+
+\subsection{Comparison on finite intervals}
+Fix $\tau>0$ and $0<c\le1$, and let $n=n(t)=\lceil\tau A(t)\rceil$. The scores with toll $ct$ on the first $n$ levels are to be compared with $\cF_c(\tau)$ and $\cH_c(\tau)$. As in Lemma~\ref{lem:exp}, $Y_{n,j}$ is the supremum in $F_n(ct)$ over the sequences of transverse length $j$.
+
+\begin{lemma}\label{lem:finite}
+\textup{(a)} Let $\lambda\ge4\log(2G)/c$. There is a constant $C$, which does not depend on $\tau$, such that for all integers $i\ge-1$
+\[
+ \limsup_{t\to\infty}\sum_{j>i}\E e^{\lambda Y_{n,j}/t}\le Ce^{C\tau-\lambda ci/2},\qquad
+ \E e^{\lambda\cF_c(\tau;i,\infty)}\le Ce^{C\tau-\lambda ci/2}.
+\]
+
+\textup{(b)} For every $\lambda>0$ we have $\limsup_{t\to\infty}\E e^{\lambda F_n(ct)/t}\le\E e^{\lambda\cF_c(\tau)}<\infty$.
+
+\textup{(c)} $\displaystyle\liminf_{t\to\infty}\E\,H_n(ct)/t\ge\E\,\cH_c(\tau)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Grids.} Let $M\ge1$ be fixed, let $t$ be so large that $n\ge M$, and put $n_g=\lfloor gn/M\rfloor$. We call $\{n_{g-1},\dots,n_g-1\}$ the $g$-th \emph{block} of levels, $1\le g\le M$. Let $F_n^M(ct;i,j)$ be the supremum in $F_n(ct)$ over the sequences that are constant on every block and whose transverse length is in $(i,j]$, and define $H_n^M(ct;i,j)$ in the same way, where the transverse length includes the return. After division by $t$ these are maxima of finitely many expressions
+\[
+ \sum_{g=1}^M\Xi_{g,z_g}-cJ,\qquad \Xi_{g,z}=\frac1t\sum_{k=n_{g-1}}^{n_g-1}\xi_{(k,z)},
+\]
+and for fixed $j<\infty$ only the rows with $|z|_1\le j$ occur. The variables $\Xi_{g,z}$ are independent, and by~\eqref{eq:onedim} each converges in law to $L(\tau/M)$. Hence, for fixed $M$ and $j<\infty$,
+\begin{equation}\label{eq:gridlim}
+ F_n^M(ct;i,j)/t\to\cF^M_c(\tau;i,j),\qquad H_n^M(ct;i,j)/t\to\cH^M_c(\tau;i,j)\qquad\text{in law},
+\end{equation}
+and this holds jointly with the convergence of $t^{-1}\sum_{k<n}\xi_{(k,0)}=\sum_g\Xi_{g,0}$ to $L_0(\tau)$.
+
+(a) Let $\upsilon>0$ be such that $2^{11}c^{-2}\upsilon\,(\Gamma+1)\le\frac12e^{-\lambda c/4}$, and let $\ell=\lfloor\upsilon A(t)\rfloor$. If $t$ is large, then $\ell\ge1$, $m-a\le ct/8$ and $A(t)\gamma(t)\le\Gamma+1$. By Lemma~\ref{lem:max} with $\varepsilon=c/16$ we have $\mathsf p_\ell(ct/8)\le2^{10}c^{-2}\ell\gamma(t)\le\frac12e^{-\lambda c/4}$. So Lemma~\ref{lem:exp} applies, and
+\[
+ \sum_{j>i}\E e^{\lambda Y_{n,j}/t}\le e^{\lambda cK/2}\sum_{j>i}e^{-\lambda cj/2},\qquad \limsup_{t\to\infty}K\le\frac\tau\upsilon+1 .
+\]
+This is the first bound. By~\eqref{eq:gridlim} and Fatou's lemma the same bound holds for $\E\exp(\lambda\cF_c^M(\tau;i,j))$ for all $M$ and $j<\infty$. Let $M=2^k\to\infty$ and then $j\to\infty$, and use~\eqref{eq:dyadic} and monotone convergence.
+
+(b) Let $\lambda'\ge2\lambda$ satisfy the condition in (a). By Jensen's inequality and Lemma~\ref{lem:exp}, $\E e^{\lambda Y_{n,j}/t}\le(\E e^{\lambda'Y_{n,j}/t})^{\lambda/\lambda'}\le e^{\lambda c(K-j)/2}$ for large $t$, with $K$ defined by the $\ell$ that belongs to $\lambda'$. Hence
+\begin{equation}\label{eq:tailj}
+ \lim_{j_1\to\infty}\limsup_{t\to\infty}\sum_{j>j_1}\E e^{\lambda Y_{n,j}/t}=0,\qquad \limsup_{t\to\infty}\E e^{2\lambda F_n(ct)/t}<\infty .
+\end{equation}
+In the same way $\E e^{\lambda\cF_c(\tau)}<\infty$ follows from (a) for $\lambda'$ and $i=-1$.
+
+Fix $j_1\ge1$, $\varepsilon\in(0,1]$ and $M$, and consider the sequences of transverse length at most $j_1$. All their rows lie in $Z=\{|y|_1\le j_1\}$. For a row $z$ and the $g$-th block consider the partial sums of the rewards $\xi_{(k,z)}$ within the block, starting with $0$. Let $\mathcal G$ be the event that
+\begin{enumerate}
+\item[($\alpha$)] for all rows $z\in Z$ and all blocks no increment of the partial sums from an earlier to a later time exceeds $\varepsilon t$, and
+\item[($\beta$)] in every block there is at most one row $z\in Z$ for which two of the partial sums differ by more than $\varepsilon t$.
+\end{enumerate}
+For large $t$ a block has at most $4\tau A(t)/M$ levels. By Lemma~\ref{lem:max} the probability that in a given row and block two partial sums differ by more than $\varepsilon t$ is at most $C_\varepsilon\tau/M$, where $C_\varepsilon=2^{10}(\Gamma+1)\varepsilon^{-2}$. The same bound holds for $\mathsf p_\ell(\varepsilon t/4)$ if $\ell$ is the block length. If an increment exceeds $\varepsilon t$ and $m-a\le\varepsilon t/4$, then Lemma~\ref{lem:count}(b) with $\omega=\varepsilon t/4$ shows that $\mathsf N_\ell(\omega)\ge2$, and by Lemma~\ref{lem:count}(a) this has probability at most $(C_\varepsilon\tau/M)^2$. The rows are independent. Therefore, for all large $t$,
+\begin{equation}\label{eq:Gc}
+ \Pb(\mathcal G^c)\le M\,(|Z|+|Z|^2)\,(C_\varepsilon\tau/M)^2=O(1/M).
+\end{equation}
+
+On $\mathcal G$ we have
+\begin{equation}\label{eq:round}
+ \max_{j\le j_1}Y_{n,j}\le F_n^M(ct;-1,j_1)+3j_1\varepsilon t .
+\end{equation}
+To see this take a sequence of transverse length at most $j_1$ and a block in which it is not constant. Let $i_g\ge1$ be the part of its transverse length that is used between two levels of this block. The sequence visits at least two rows in the block, so by~($\beta$) it visits a row $z$ for which no two partial sums differ by more than $\varepsilon t$. By~($\alpha$) the reward that the sequence collects in the block is at most $(1+i_g)\varepsilon t$, and the sum of all rewards of row $z$ in the block is at least $-\varepsilon t$. Let the sequence stay in row $z$ during the whole block. The reward decreases by at most $(2+i_g)\varepsilon t\le3i_g\varepsilon t$. If this is done in all blocks where the sequence is not constant, we obtain a sequence that is constant on all blocks. Its successive rows form a subsequence of the original ones, so by the triangle inequality its transverse length is not larger. The total loss is at most $3\varepsilon t\sum_gi_g\le3j_1\varepsilon t$, which proves~\eqref{eq:round}.
+
+We obtain
+\[
+ \E e^{\lambda F_n(ct)/t}\le\sum_{j>j_1}\E e^{\lambda Y_{n,j}/t}+\big(\E e^{2\lambda F_n(ct)/t}\big)^{1/2}\Pb(\mathcal G^c)^{1/2}+e^{3\lambda j_1\varepsilon}\,\E e^{\lambda F_n^M(ct;-1,j_1)/t}.
+\]
+As $t\to\infty$ the last expectation converges to $\E\exp(\lambda\cF_c^M(\tau;-1,j_1))\le\E e^{\lambda\cF_c(\tau)}$ by~\eqref{eq:gridlim}, because the variables are uniformly integrable by~\eqref{eq:tailj}. Let $t\to\infty$, then $M\to\infty$, then $\varepsilon\to0$, and finally $j_1\to\infty$.
+
+(c) For $M\ge1$ and $j\ge0$ we have $H_n(ct)\ge H_n^M(ct;-1,j)\ge\sum_{k<n}\xi_{(k,0)}$, and the last sum has mean $0$. By~\eqref{eq:gridlim} and Fatou's lemma for nonnegative variables that converge in law,
+\[
+ \liminf_{t\to\infty}\frac{\E H_n(ct)}t\ge\liminf_{t\to\infty}\E\Big[\frac{H_n^M(ct;-1,j)}t-\frac1t\sum_{k<n}\xi_{(k,0)}\Big]\ge\E\big[\cH_c^M(\tau;-1,j)-L_0(\tau)\big].
+\]
+Let $M=2^k\to\infty$ and $j\to\infty$, and use monotone convergence and $\E L_0(\tau)=0$.
+\end{proof}
+
+\subsection{Growth of the limit problem}
+Two row paths on $[0,\tau]$ and $[0,\tau']$ that return to row $0$ can be joined. Hence $\E\cH_c(\tau+\tau')\ge\E\cH_c(\tau)+\E\cH_c(\tau')$. Since $\cH_c(\tau)\ge L_0(\tau)$, these means are nonnegative, and $\E\cH_c$ is nondecreasing. Define
+\begin{equation}\label{eq:kappa}
+ \kappa=\kappa(q,L)=\sup_{N\ge1}\frac{\E\,\cH_1(N)}N=\lim_{N\to\infty}\frac{\E\,\cH_1(N)}N ,\qquad \kappa_c=c^{1-b}\kappa .
+\end{equation}
+
+\begin{lemma}\label{lem:growth}
+Let $0<c\le1$.
+\begin{enumerate}
+\item[\textup{(a)}] $0<\kappa<\infty$. Moreover $\E\cH_c(\tau)\le\kappa_c\tau$ for all $\tau>0$, and $\E\cH_c(\tau)/\tau\to\kappa_c$ as $\tau\to\infty$.
+\item[\textup{(b)}] For every $\varepsilon>0$ we have $\Pb(\cH_c(\tau)\ge(\kappa_c+\varepsilon)\tau)\to0$ as $\tau\to\infty$.
+\item[\textup{(c)}] For every $\varepsilon>0$ we have $\Pb(\cF_c(\tau)\ge(\kappa_c+\varepsilon)\tau)\to0$ as $\tau\to\infty$.
+\item[\textup{(d)}] For every $\eta>0$ we have $\limsup_{\tau\to\infty}\E\exp(\eta\,\cF_c(\tau)/\tau)\le e^{\eta\kappa_c}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:finite}(a) with $i=-1$ and Jensen's inequality, $\E\cH_1(\tau)\le\E\cF_1(\tau)\le C(1+\tau)$ with some constant $C$. So $\kappa<\infty$. For the row $f=(1,0,\dots,0)$ we have
+\[
+ \E\cH_1(1)\ge\E\max(L_0(1),L_f(1)-2)=\E(L_f(1)-L_0(1)-2)_+ .
+\]
+The variable $L_f(1)-L_0(1)$ has the characteristic function $\zeta\mapsto e^{2\operatorname{Re}\psi(\zeta)}=e^{-c'|\zeta|^b}$, where $c'>0$ because $L(1)$ is not constant. It is symmetric. It is normal if $b=2$, and it has infinite variance if $b<2$. So it is not bounded, and the last mean is positive.
+
+By~\eqref{eq:selfsim} with $x=c$, the variables $\cH_c(\tau)$ and $c\,\cH_1(\tau/c^b)$ have the same law. It therefore suffices to prove the other two claims for $c=1$. For $N\ge1$ we have $N\,\E\cH_1(\tau)\le\E\cH_1(N\tau)\le\E\cH_1(\lceil N\tau\rceil)\le\kappa\lceil N\tau\rceil$. Divide by $N$ and let $N\to\infty$. The last claim follows from $\E\cH_1(\tau)\ge\E\cH_1(\lfloor\tau\rfloor)$.
+
+(b) Put $\mathsf d(\tau)=\cH_c(\tau)/\tau-\kappa_c$. By (a), $\E \mathsf d(\tau)\le0$, so $\E \mathsf d(\tau)_+\le\E \mathsf d(\tau)_-$, and it is enough to show that $\E \mathsf d(\tau)_-\to0$. Let $\varepsilon'>0$, and choose $\tau_0$ with $\E\cH_c(\tau_0)\ge(\kappa_c-\varepsilon')\tau_0$. Joining optimal paths for successive intervals of length $\tau_0$, and staying on row $0$ in the remaining interval, we see that $\cH_c(\tau)$ is at least the sum of $\lfloor\tau/\tau_0\rfloor$ independent copies of $\cH_c(\tau_0)$ and an increment of $L_0$ over an interval shorter than $\tau_0$. By the weak law of large numbers $\Pb(\mathsf d(\tau)<-2\varepsilon')\to0$. Also $\mathsf d(\tau)_-\le\kappa_c+|L_0(\tau)|/\tau$, and $\E|L_0(\tau)|/\tau=\tau^{1/b-1}\E|L_0(1)|\to0$. So $\limsup\E \mathsf d(\tau)_-\le2\varepsilon'$.
+
+(c) Suppose that there are $\varepsilon,\varpi>0$ and arbitrarily large $\tau$ with $\Pb(\cF_c(\tau)\ge(\kappa_c+\varepsilon)\tau)\ge\varpi$. By Lemma~\ref{lem:finite}(a) and Markov's inequality there is $\rho<\infty$ such that $\Pb(\cF_c(\tau;\lfloor\rho\tau\rfloor,\infty)\ge0)\to0$ as $\tau\to\infty$. So for arbitrarily large $\tau$, with probability at least $\varpi/2$, the supremum over the row paths of transverse length at most $\rho\tau$ is at least $(\kappa_c+\varepsilon)\tau$. The last row of such a path satisfies $|y(\tau-)|_1\le\rho\tau$. Let $\vartheta>0$ be such that $cq\vartheta\le\varepsilon/2$. For $\tau\ge1/\vartheta$ the set $\{|z|_1\le\rho\tau\}$ is covered by at most $\nu=(2\rho/\vartheta+2)^q$ boxes $Q$ of side $\lceil\vartheta\tau\rceil$, and $\nu$ does not depend on $\tau$. For $Q\subset\Z^q$ let $\cF^Q$ be the supremum of the score, with toll $c$, over the row paths on $[0,\tau]$ with $y(\tau-)\in Q$. For one of the boxes
+\[
+ \Pb\big(\cF^Q\ge(\kappa_c+\varepsilon)\tau\big)\ge\frac{\varpi}{2\nu} .
+\]
+Consider next the row paths on $[\tau,2\tau]$ that start in some row of $Q$ at time $\tau$ without cost and return to row $0$ at time $2\tau$, where the return is paid. Let $\widetilde\cF^Q$ be the supremum of their scores. It is independent of $\cF^Q$ and has the same law. Indeed, for paths that jump only at multiples of $\tau/M$ the scores depend only on the increments of the $L_y$ over $M$ intervals of equal length. These increments are independent and identically distributed, and reversing their order turns one problem into the other. The general case follows from~\eqref{eq:dyadic}. Two rows in $Q$ have $\ell^1$ distance at most $q\lceil\vartheta\tau\rceil$. Joining the paths at time $\tau$ gives
+\[
+ \cH_c(2\tau)\ge\cF^Q+\widetilde\cF^Q-cq(\vartheta\tau+1),
+\]
+which is at least $(2\kappa_c+\varepsilon)\tau$ with probability at least $(\varpi/2\nu)^2$, for arbitrarily large $\tau$. This contradicts (b).
+
+(d) Let $\lambda=4\log(2G)/c$. By Lemma~\ref{lem:finite}(a), $\E e^{\lambda\cF_c(\tau)}\le C'e^{C'\tau}$ for a constant $C'\ge1$. If $\tau\ge2\eta/\lambda$, Jensen's inequality gives
+\[
+ \E e^{2\eta\cF_c(\tau)/\tau}\le\big(C'e^{C'\tau}\big)^{2\eta/(\lambda\tau)},
+\]
+which is bounded for $\tau\ge\max(1,2\eta/\lambda)$. For $\varepsilon>0$ let $E$ be the event in (c). By the Cauchy--Schwarz inequality
+\[
+ \E e^{\eta\cF_c(\tau)/\tau}\le e^{\eta(\kappa_c+\varepsilon)}+\big(\E e^{2\eta\cF_c(\tau)/\tau}\big)^{1/2}\Pb(E)^{1/2}.
+\]
+Let $\tau\to\infty$ and then $\varepsilon\to0$.
+\end{proof}
+
+\section{Limits at large shifts}\label{sec:limits}
+
+\begin{proposition}\label{prop:limit}
+Under the hypotheses of Section~\ref{ss:hyp}, $\displaystyle\lim_{t\to\infty}\frac{A(t)\,h(t)}t=\kappa(q,L)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} Let $\tau>0$ and $n=\lceil\tau A(t)\rceil$. By~\eqref{eq:h} we have $h(t)\ge\E H_n(t)/n$. As $A(t)/n\to1/\tau$, Lemma~\ref{lem:finite}(c) with $c=1$ gives
+\[
+ \liminf_{t\to\infty}\frac{A(t)h(t)}t\ge\frac{\E\cH_1(\tau)}\tau .
+\]
+Let $\tau\to\infty$ and use Lemma~\ref{lem:growth}(a).
+
+\emph{Upper bound.} Let $0<c<1$, $\vartheta>0$, $\eta>0$, $\tau>0$ and $n=\lceil\tau A(t)\rceil$. Put $w=\lceil\vartheta\tau\rceil$. For $x\in\Z^q$ let $Q_x=wx+\{0,\dots,w-1\}^q$. These boxes partition $\Z^q$. We estimate $H_{Nn}(t)$ for $N\ge1$. Consider a sequence $y_0,\dots,y_{Nn-1}$. Let $z_0=0$, let $z_i=y_{in-1}$ be its row on the last level of the $i$-th interval of $n$ levels, and let $x_i$ be the index of the box that contains $z_i$, $1\le i\le N$. Then $x_0=0$. Let $J_i$ be the transverse length that the sequence uses on its way from $z_{i-1}$ through the rows of the $i$-th interval to $z_i$, and let $\Sigma_i$ be the sum of the rewards that it collects there. We have $J_i\ge|z_i-z_{i-1}|_1$, and the total transverse length is at least $J_1+\dots+J_N$. We split the toll into $ct$ and $(1-c)t$. The score of the sequence is at most
+\begin{equation}\label{eq:split}
+ \sum_{i=1}^N\Big[\Sigma_i-ct\,J_i-(1-c)t\,|z_i-z_{i-1}|_1\Big].
+\end{equation}
+Let $F^{(i)}(x)$ be the supremum of the scores with toll $ct$ on the $i$-th interval over sequences that start from the row $wx$ and have a free end. A path from $wx_{i-1}$ to $z_{i-1}$ has length at most $qw$, so $\Sigma_i-ctJ_i\le F^{(i)}(x_{i-1})+tqw$. In every coordinate $z_i$ and $z_{i-1}$ differ by at least $w$ times $(|\cdot|-1)_+$ of the coordinate of $x_i-x_{i-1}$. Hence $|z_i-z_{i-1}|_1\ge w\,(|x_i-x_{i-1}|_1-q)_+$. It follows that
+\[
+ \frac{H_{Nn}(t)}t\le\sup_{x_1,\dots,x_N}\ \sum_{i=1}^N\Big[\frac{F^{(i)}(x_{i-1})}t+qw-(1-c)\,w\,\big(|x_i-x_{i-1}|_1-q\big)_+\Big].
+\]
+For fixed $x_1,\dots,x_N$ the variables $F^{(i)}(x_{i-1})$, $1\le i\le N$, are independent and have the law of $F_n(ct)$. Take exponentials with the factor $\eta/\tau$, replace the supremum by the sum over all $x_1,\dots,x_N\in\Z^q$, and take expectations. This gives
+\[
+ \E\exp\Big(\frac{\eta\,H_{Nn}(t)}{\tau t}\Big)\le\Big[\E\exp\Big(\frac{\eta\,F_n(ct)}{\tau t}\Big)\,e^{\eta qw/\tau}\,\mathsf Z\Big]^N,\qquad
+ \mathsf Z=\sum_{x\in\Z^q}\exp\Big(-\eta(1-c)\vartheta\,(|x|_1-q)_+\Big),
+\]
+because $w/\tau\ge\vartheta$. By Jensen's inequality, and letting $N\to\infty$,
+\[
+ h(t)\le\frac{\tau t}{\eta n}\Big[\log\E\exp\Big(\frac{\eta\,F_n(ct)}{\tau t}\Big)+\eta q\Big(\vartheta+\frac1\tau\Big)+\log\mathsf Z\Big].
+\]
+Multiply by $A(t)/t$ and let $t\to\infty$. Since $\tau A(t)/n\to1$, Lemma~\ref{lem:finite}(b) with $\lambda=\eta/\tau$ gives
+\[
+ \limsup_{t\to\infty}\frac{A(t)h(t)}t\le\frac1\eta\log\E e^{\eta\cF_c(\tau)/\tau}+q\Big(\vartheta+\frac1\tau\Big)+\frac{\log\mathsf Z}\eta .
+\]
+The left side does not depend on $\tau$, and neither does $\mathsf Z$. Let $\tau\to\infty$ and use Lemma~\ref{lem:growth}(d). The right side becomes $\kappa_c+q\vartheta+\eta^{-1}\log\mathsf Z$. As $\eta\to\infty$, $\mathsf Z$ decreases to the number of $x$ with $|x|_1\le q$, so the last term tends to $0$. Finally let $\vartheta\to0$ and $c\to1$. By~\eqref{eq:kappa}, $\kappa_c\to\kappa$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limits}]
+Suppose that the hypotheses of Section~\ref{ss:hyp} hold for $\xi=m-X$. A regularly varying function satisfies $A(t+O(1))/A(t)\to1$ by the uniform convergence theorem \cite[Theorem~1.5.2]{BGT87}. So Lemma~\ref{lem:projection} and Proposition~\ref{prop:limit} give
+\begin{equation}\label{eq:Dlimit}
+ \frac{A(r)\,D_X(r)}r\longrightarrow\kappa(q,L)\qquad(r\to\infty).
+\end{equation}
+Let $\kappa_q=\kappa(q,\mathsf B)$ for a standard Brownian motion $\mathsf B$. By continuity of the Brownian paths the definition~\eqref{eq:kappa} agrees with \cite[Section~3]{ShmShift}, so this is the constant in~\eqref{eq:old}. It remains to verify the hypotheses in the three cases.
+
+(i) If $\Var(X)=0$ both sides vanish. If $\Var(X)=\infty$, then $rD_X(r)\ge\frac1{16}r\Theta_X(r)\to\infty$ by Theorem~\ref{thm:order}. Let $\sigma^2=\Var(X)\in(0,\infty)$. Take $A(t)=t^2$, $b=2$ and $\psi(\zeta)=-\sigma^2\zeta^2/2$. Then $A(t)\gamma(t)\le\E\xi^2$, and~\eqref{eq:H2} is the expansion of the characteristic function of $\xi$ at $0$. The process $L=\sigma\mathsf B$ has the law of $s\mapsto\mathsf B(\sigma^2s)$, so $\cH_1(\tau)$ for $\sigma\mathsf B$ has the law of $\cH_1(\sigma^2\tau)$ for $\mathsf B$. By Lemma~\ref{lem:growth}(a), $\kappa(q,\sigma\mathsf B)=\sigma^2\kappa_q$, and~\eqref{eq:Dlimit} is the claim.
+
+(ii) We have $V(t)=\E[\xi^2;|\xi|\le t]$ and $V(t)\to\infty$. Take $A(t)=t^2/V(t)$, which is regularly varying with index $b=2$. We first show that
+\begin{equation}\label{eq:tailnormal}
+ \frac{t\,\E[|\xi|;|\xi|>t]}{V(t)}\longrightarrow0\qquad(t\to\infty).
+\end{equation}
+The left side is at most
+\[
+ \sum_{i\ge0}2^{-i}\,\frac{\E[\xi^2;2^it<|\xi|\le2^{i+1}t]}{V(t)}=\sum_{i\ge0}2^{-i}\,\frac{V(2^{i+1}t)-V(2^it)}{V(t)} .
+\]
+Each summand tends to $0$ because $V$ is slowly varying. By Potter's bounds \cite[Theorem~1.5.6]{BGT87} the $i$-th summand is at most $2^{-i}\cdot2\cdot2^{(i+1)/2}$ for all $i\ge0$ and all $t\ge t_1$. So~\eqref{eq:tailnormal} follows by dominated convergence. It gives $A(t)\gamma(t)=1+o(1)$. For~\eqref{eq:H2} with $\psi(\zeta)=-\zeta^2/2$, let $0<\varepsilon\le1$. We have $|e^{i\zeta x}-1-i\zeta x+\zeta^2x^2/2|\le|\zeta|^3\varepsilon x^2$ for $|x|\le\varepsilon$ and $|e^{i\zeta x}-1-i\zeta x|\le2|\zeta x|$ for all $x$. Put $x=\xi/t$ and use $\E\xi=0$. Then
+\[
+ \Big|A(t)\big(\E e^{i\zeta\xi/t}-1\big)+\frac{\zeta^2}2\,\frac{V(\varepsilon t)}{V(t)}\Big|\le|\zeta|^3\varepsilon\,\frac{V(\varepsilon t)}{V(t)}+2|\zeta|\,\frac{t\,\E[|\xi|;|\xi|>\varepsilon t]}{V(t)} .
+\]
+The first quotient tends to $1$ and the last one to $0$, by~\eqref{eq:tailnormal} at $\varepsilon t$. Let $t\to\infty$ and then $\varepsilon\to0$. Now~\eqref{eq:Dlimit} with $L=\mathsf B$ is the claim.
+
+(iii) Let $\bar F(x)=\Pb(X>x)$ and $A(t)=1/\bar F(t)$, which is regularly varying with index $b\in(1,2)$. For $x>0$ we have $A(t)\Pb(-\xi>xt)=\bar F(m+xt)/\bar F(t)\to x^{-b}$. Choose $\delta>0$ with $1<b-\delta$ and $b+\delta<2$. By Potter's bounds there are $C$ and $t_1$ such that
+\begin{equation}\label{eq:potter}
+ A(t)\,\Pb(-\xi>xt)\le C\max(x^{-b-\delta},x^{-b+\delta})\qquad\text{if }t\ge t_1\text{ and }xt\ge t_1 .
+\end{equation}
+Let $0<\varepsilon\le1\le R$. Since $\xi\le m-a$ and $\E[\xi^2;-s_1\le\xi<0]\le2\int_0^{s_1}s\,\Pb(-\xi>s)\,ds$ for $s_1>0$,
+\begin{equation}\label{eq:small}
+ \frac{A(t)}{t^2}\,\E[\xi^2;|\xi|\le\varepsilon t]\le\frac{A(t)}{t^2}\big((m-a)^2+t_1^2\big)+2C\int_0^\varepsilon x^{1-b-\delta}\,dx .
+\end{equation}
+The first term on the right tends to $0$ and the second is a constant times $\varepsilon^{2-b-\delta}$. For $t$ large enough that $t\ge t_1$ and $t>m-a$,
+\begin{equation}\label{eq:large}
+ \frac{A(t)}t\,\E[|\xi|;|\xi|>Rt]=A(t)R\,\Pb(-\xi>Rt)+A(t)\int_R^\infty\Pb(-\xi>xt)\,dx\le C'R^{1-b+\delta},
+\end{equation}
+where $C'$ does not depend on $R$ and $t$. With $\varepsilon=R=1$ these two bounds give~\eqref{eq:H1}. Let
+\begin{equation}\label{eq:psib}
+ \psi_b(\zeta)=\int_0^\infty\big(e^{-i\zeta x}-1+i\zeta x\big)\,b\,x^{-b-1}\,dx .
+\end{equation}
+The integral converges absolutely because $1<b<2$, and $e^{\psi_b}$ is the characteristic function of an infinitely divisible law whose L\'evy measure is $b|x|^{-b-1}dx$ on $(-\infty,0)$. As $\E\xi=0$,
+\[
+ A(t)\big(\E e^{i\zeta\xi/t}-1\big)=A(t)\,\E\big[e^{i\zeta\xi/t}-1-i\zeta\xi/t\big].
+\]
+Split the last expectation according to $|\xi|\le\varepsilon t$, $\varepsilon t<|\xi|\le Rt$ and $|\xi|>Rt$. On the middle part $\xi<0$ for large $t$. The measures $A(t)\Pb(-\xi/t\in dx)$ converge weakly on $(\varepsilon,R]$ to $b\,x^{-b-1}dx$, so this part converges to the integral in~\eqref{eq:psib} over $(\varepsilon,R]$. By $|e^{i\zeta x}-1-i\zeta x|\le\min(\zeta^2x^2,2|\zeta x|)$ and \eqref{eq:small}, \eqref{eq:large}, the other two parts are at most $\zeta^2C''\varepsilon^{2-b-\delta}+o(1)$ and $2|\zeta|C'R^{1-b+\delta}$. Let $t\to\infty$, then $\varepsilon\to0$ and $R\to\infty$. This proves~\eqref{eq:H2} with $\psi=\psi_b$. Let $\kappa_{q,b}=\kappa(q,L)$ for the L\'evy process with exponent $\psi_b$, which depends only on $q$ and $b$. It lies in $(0,\infty)$ by Lemma~\ref{lem:growth}(a), and~\eqref{eq:Dlimit} is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:length}]
+Let $T_n(r)$ be the passage time from $0$ to $ne_1$ for the passage times $r+X_e$, and let $a$ be a lower bound for $X$. By~\eqref{eq:Dlimit}, $D_X(r)$ is asymptotic to a positive constant times $r/A(r)$. So $D_X$ is regularly varying with index $1-b$. Let $0<\eta<1$ and let $r$ be so large that $(1-\eta)r+a>0$. With the passage times $(1\pm\eta)r+X_e$ the path $\pi_n(r)$ has the cost $T_n(r)\pm\eta r|\pi_n(r)|$. Hence
+\[
+ T_n((1+\eta)r)-T_n(r)\le\eta r\,|\pi_n(r)|\le T_n(r)-T_n((1-\eta)r).
+\]
+Take expectations, divide by $\eta rn$, let $n\to\infty$ and insert $\mu_X(r)=r+m-D_X(r)$. This gives
+\[
+ \frac{D_X(r)-D_X((1+\eta)r)}{\eta r}\le\liminf_{n\to\infty}\E\Big[\frac{|\pi_n(r)|}n-1\Big]\le\limsup_{n\to\infty}\E\Big[\frac{|\pi_n(r)|}n-1\Big]\le\frac{D_X((1-\eta)r)-D_X(r)}{\eta r} .
+\]
+Multiply by $r/D_X(r)$ and let $r\to\infty$. The two outer terms tend to $\eta^{-1}(1-(1+\eta)^{1-b})$ and $\eta^{-1}((1-\eta)^{1-b}-1)$. Both tend to $b-1$ as $\eta\to0$.
+\end{proof}
+
+\section{Bounds for the constants}\label{sec:bounds}
+
+In this section the rows carry independent standard Brownian motions $\mathsf B_y$, $y\in\Z^q$, and $\kappa_q=\kappa(q,\mathsf B)$ is the constant in~\eqref{eq:kappa} for these rows, as in Theorem~\ref{thm:limits}(i). For $k\ge1$ let $\mathsf g_k$ be the mean of the maximum of $k$ independent standard normal variables. Thus $\mathsf g_1=0$ and $\mathsf g_2=\pi^{-1/2}$.
+
+\begin{proposition}\label{prop:bounds}
+For every $q\ge1$,
+\[
+ \max\Big(1,\ \frac{\mathsf g_{2q}^2}4\Big)\ \le\ \kappa_q\ \le\ \Big(1+\sqrt{\tfrac12\log(2q)}\Big)^2 .
+\]
+In particular $1\le\kappa_1\le2.53$, and $\kappa_q/\log q\to\frac12$ as $q\to\infty$.
+\end{proposition}
+
+With Theorem~\ref{thm:limits}(i) this gives, for passage times $r+X$ with $\Var(X)<\infty$ on $\Z^d$,
+\[
+ \mu_X(r)=r+\E X-\kappa_{d-1}\frac{\Var(X)}r+o(1/r)\qquad(r\to\infty),
+\]
+where $\kappa_{d-1}\ge1$ in every dimension, $\kappa_1\le2.53$ in the plane, and $\kappa_{d-1}=(\frac12+o(1))\log d$ as $d\to\infty$. The limit $r\to\infty$ is taken for fixed $d$.
+
+The three bounds have different sources. The lower bound $1$ uses paths that go up $n$ rows and come down again, and the known growth rate of last passage percolation among Brownian motions. The upper bound compares the rewards along a fixed sequence of rows with the same problem, and sums over the sequences. The bound $\mathsf g_{2q}^2/4$ comes from a path that moves, at the times of a grid, to the neighbouring row with the largest increment in the next interval.
+
+\subsection{Last passage percolation among Brownian motions}
+For $n\ge1$ and $\tau>0$ let $\mathcal T_n(\tau)$ be the set of all $s=(s_1,\dots,s_n)$ with $0\le s_1\le\dots\le s_n\le\tau$. For such $s$ we always put $s_0=0$ and $s_{n+1}=\tau$. Let $\mathsf B'_0,\mathsf B'_1,\dots$ be independent standard Brownian motions, and let
+\begin{equation}\label{eq:lpp}
+ \mathsf M_n(\tau)=\max_{s\in\mathcal T_n(\tau)}\ \sum_{i=0}^n\big[\mathsf B'_i(s_{i+1})-\mathsf B'_i(s_i)\big],\qquad \mathsf M_0(\tau)=\mathsf B'_0(\tau).
+\end{equation}
+The sum is continuous in $s$ and $\mathcal T_n(\tau)$ is compact, so the maximum exists and is a random variable. By Brownian scaling $\mathsf M_n(\tau)$ has the law of $\sqrt\tau\,\mathsf M_n(1)$. For fixed $s$ the sum in~\eqref{eq:lpp} is centred normal with variance $\tau$, since the intervals $[s_i,s_{i+1}]$ cover $[0,\tau]$ and overlap only in their endpoints. Let
+\[
+ \mathsf a_n=\E\,\mathsf M_n(1),\qquad n\ge0 .
+\]
+We have $\mathsf a_0=0$ and $\mathsf a_n\ge0$.
+
+Two inequalities for Gaussian processes are used. Let $(\mathsf U(s))_{s\in T}$ be a centred Gaussian process with continuous paths on a compact metric space $T$, and let $\sigma^2=\max_s\E\,\mathsf U(s)^2$. Then $\E\max_s\mathsf U(s)$ is finite and, for all $x>0$,
+\begin{equation}\label{eq:btis}
+ \Pb\Big(\max_{s\in T}\mathsf U(s)\ge\E\max_{s\in T}\mathsf U(s)+x\Big)\le e^{-x^2/(2\sigma^2)},\qquad
+ \Pb\Big(\max_{s\in T}\mathsf U(s)\le\E\max_{s\in T}\mathsf U(s)-x\Big)\le e^{-x^2/(2\sigma^2)} .
+\end{equation}
+This is the inequality of Borell~\cite{Bor75} and of Tsirelson, Ibragimov and Sudakov~\cite{TIS76}; see~\cite[Chapter~2]{AT07}. If $(\mathsf U'(s))_{s\in T}$ is a second process of this kind and $\E(\mathsf U(s)-\mathsf U(s'))^2\le\E(\mathsf U'(s)-\mathsf U'(s'))^2$ for all $s,s'\in T$, then
+\begin{equation}\label{eq:sf}
+ \E\max_{s\in T}\mathsf U(s)\le\E\max_{s\in T}\mathsf U'(s).
+\end{equation}
+This is the Sudakov--Fernique inequality~\cite{Fer75}; see~\cite[Theorem~1.1]{Cha05} for the statement for almost surely bounded processes.
+
+\begin{lemma}\label{lem:lpp}
+We have $\mathsf a_n/\sqrt n\to2$ as $n\to\infty$, and $\mathsf a_n\le2\sqrt n$ for all $n\ge0$.
+\end{lemma}
+
+\begin{proof}
+The variable $\mathsf M_n(1)$ occurs in the work of Glynn and Whitt~\cite{GW91} on departure times from many queues in series. Greenberg, Schlunk and Whitt conjectured from simulations that $\mathsf M_n(1)/\sqrt n$ tends to $2$ in probability (see~\cite{GW91}), and Sepp\"al\"ainen~\cite{Sep97} proved this. Another proof follows from the theorem of Baryshnikov~\cite{Bar01} and of Gravner, Tracy and Widom~\cite[Section~4]{GTW01} that $\mathsf M_n(1)$ has the law of the largest eigenvalue of a random Hermitian matrix of size $n+1$ from the Gaussian unitary ensemble, normalized so that the diagonal entries are standard normal; see~\cite[Remark~6]{GTW01} and also~\cite{HMO02}. Hence $\mathsf M_n(1)/\sqrt n\to2$ in probability. By~\eqref{eq:btis} with $\sigma^2=1$,
+\[
+ \E\,|\mathsf M_n(1)-\mathsf a_n|\le\int_0^\infty2e^{-x^2/2}\,dx=\sqrt{2\pi}.
+\]
+So $(\mathsf M_n(1)-\mathsf a_n)/\sqrt n\to0$ in probability, and the first claim follows.
+
+Let $n,n'\ge1$ and $\tau,\tau'>0$. If $s\in\mathcal T_n(\tau)$ and $s'\in\mathcal T_{n'}(\tau')$, then $(s_1,\dots,s_n,\tau+s'_1,\dots,\tau+s'_{n'})\in\mathcal T_{n+n'}(\tau+\tau')$. For this element the sum in~\eqref{eq:lpp} is the sum for $s$, plus the same expression for $s'$ formed with the increments of $\mathsf B'_n,\dots,\mathsf B'_{n+n'}$ after time $\tau$. The motion $\mathsf B'_n$ occurs in both parts, on $[s_n,\tau]$ and on $[\tau,\tau+s'_1]$. The maximum over $s'$ of the second part has the law of $\mathsf M_{n'}(\tau')$. Taking expectations and using the scaling we get
+\[
+ \sqrt{\tau+\tau'}\,\mathsf a_{n+n'}\ge\sqrt\tau\,\mathsf a_n+\sqrt{\tau'}\,\mathsf a_{n'} .
+\]
+By induction $\sqrt k\,\mathsf a_{kn}\ge k\,\mathsf a_n$ for $k\ge1$, that is,
+\[
+ \frac{\mathsf a_n}{\sqrt n}\le\frac{\mathsf a_{kn}}{\sqrt{kn}} .
+\]
+Let $k\to\infty$ and use the first claim. For $n=0$ the second claim is $\mathsf a_0=0$.
+\end{proof}
+
+For example $\mathsf a_1=\E\max_{0\le u\le1}\big(\mathsf B'_0(u)-\mathsf B'_1(u)\big)=2/\sqrt\pi$.
+
+\subsection{Sequences of rows}
+For $n\ge0$ let $\mathcal Z_n$ be the set of sequences $z=(z_0,\dots,z_n)$ in $\Z^q$ with $z_0=0$ and $|z_i-z_{i-1}|_1=1$ for $1\le i\le n$. It has $(2q)^n$ elements. For $z\in\mathcal Z_n$, $\tau>0$ and $s\in\mathcal T_n(\tau)$ let
+\begin{equation}\label{eq:Rz}
+ \mathsf U_z(s)=\sum_{i=0}^n\big[\mathsf B_{z_i}(s_{i+1})-\mathsf B_{z_i}(s_i)\big],\qquad \mathsf R_z(\tau)=\max_{s\in\mathcal T_n(\tau)}\mathsf U_z(s).
+\end{equation}
+For $n=0$ this is $\mathsf R_z(\tau)=\mathsf B_0(\tau)$. We relate these variables to the row paths of Section~\ref{sec:switching}.
+
+Let $z\in\mathcal Z_n$ and $s\in\mathcal T_n(\tau)$. Define $y(u)=z_i$ for $s_i\le u<s_{i+1}$, $0\le i\le n$, where the indices with $s_i=s_{i+1}$ do not occur. This is a row path on $[0,\tau]$, and its reward is $\mathsf U_z(s)$. Its successive rows form a subsequence of $z$, so by the triangle inequality its transverse length is at most $n$. Conversely, let $y$ be a row path on $[0,\tau]$ with transverse length $J=n$. Replace the passage from $0$ to $y(0)$ by $|y(0)|_1$ steps between neighbouring rows, all made at time $0$, and every jump at a time $u$ by $|y(u)-y(u-)|_1$ such steps, all made at time $u$. This gives $z\in\mathcal Z_n$ and $s\in\mathcal T_n(\tau)$ such that the reward of $y$ is $\mathsf U_z(s)$. Therefore
+\begin{equation}\label{eq:Fseq}
+ \cF_1(\tau)=\sup_{n\ge0}\ \max_{z\in\mathcal Z_n}\big[\mathsf R_z(\tau)-n\big].
+\end{equation}
+
+\begin{lemma}\label{lem:sfrow}
+For all $n\ge0$, $z\in\mathcal Z_n$ and $\tau>0$ we have $\E\,\mathsf R_z(\tau)\le\sqrt\tau\,\mathsf a_n\le2\sqrt{n\tau}$.
+\end{lemma}
+
+\begin{proof}
+For $n=0$ both sides vanish. Let $n\ge1$. For $s\in\mathcal T_n(\tau)$ and $u\in[0,\tau)$ let $i_s(u)$ be the index $i$ with $s_i\le u<s_{i+1}$. Increments of one Brownian motion over two intervals have as covariance the length of the intersection, and different rows are independent. Hence, for $s,s'\in\mathcal T_n(\tau)$,
+\[
+ \E\,\mathsf U_z(s)\mathsf U_z(s')=\big|\{u\in[0,\tau):z_{i_s(u)}=z_{i_{s'}(u)}\}\big|\ \ge\ \big|\{u\in[0,\tau):i_s(u)=i_{s'}(u)\}\big|,
+\]
+where $|\cdot|$ is Lebesgue measure. The right-hand side is the covariance of the two sums in~\eqref{eq:lpp} for $s$ and $s'$, in which the $n+1$ Brownian motions are different. The inequality can be strict if $z$ visits a row more than once. All these variables have variance $\tau$. So the increments of $\mathsf U_z$ have second moments at most those of the process in~\eqref{eq:lpp}, both processes are continuous on $\mathcal T_n(\tau)$, and~\eqref{eq:sf} gives $\E\,\mathsf R_z(\tau)\le\E\,\mathsf M_n(\tau)=\sqrt\tau\,\mathsf a_n$. The second inequality is Lemma~\ref{lem:lpp}.
+\end{proof}
+
+The next lemma contains the sum over $n$.
+
+\begin{lemma}\label{lem:sumn}
+Let $\tau>0$, $\nu\ge0$ and $\beta\ge0$. For every $n\ge0$ let $\mathcal I_n$ be a finite set with at most $e^{\nu n}$ elements, and for $\iota\in\mathcal I_n$ let $\mathsf R_\iota$ be the maximum of a centred Gaussian process with continuous paths on a compact metric space, whose variables have variance at most $\tau$, with $\E\,\mathsf R_\iota\le\beta\sqrt{n\tau}$. Then, for every $\varepsilon>0$,
+\[
+ \E\,\sup_{n\ge0}\ \max_{\iota\in\mathcal I_n}\big[\mathsf R_\iota-n\big]\ \le\ \frac\tau4\Big(\beta+\sqrt{2(\nu+\varepsilon)}\Big)^2+C_\varepsilon\sqrt\tau,\qquad C_\varepsilon=\sqrt{2+2\log\frac1{1-e^{-\varepsilon}}}\, .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $v>0$. By~\eqref{eq:btis}, for $\iota\in\mathcal I_n$,
+\[
+ \Pb\Big(\mathsf R_\iota\ge\beta\sqrt{n\tau}+\sqrt{2\tau\,((\nu+\varepsilon)n+v)}\Big)\le e^{-(\nu+\varepsilon)n-v}.
+\]
+The sum of these bounds over $\iota\in\mathcal I_n$ and $n\ge0$ is at most $\mathsf Q e^{-v}$, where $\mathsf Q=(1-e^{-\varepsilon})^{-1}$. Put $\beta_\varepsilon=\beta+\sqrt{2(\nu+\varepsilon)}$. Outside an event of probability at most $\mathsf Q e^{-v}$ we have, for all $n$ and $\iota\in\mathcal I_n$,
+\[
+ \mathsf R_\iota-n\le\beta_\varepsilon\sqrt{n\tau}-n+\sqrt{2\tau v}\le\frac{\beta_\varepsilon^2\tau}4+\sqrt{2\tau v},
+\]
+because $\sqrt{x+x'}\le\sqrt x+\sqrt{x'}$ and $\beta_\varepsilon\sqrt{n\tau}-n\le\beta_\varepsilon^2\tau/4$. Let $\mathsf Y$ be the positive part of the supremum in the lemma minus $\beta_\varepsilon^2\tau/4$. Then $\Pb(\mathsf Y^2>2\tau v)\le\min(1,\mathsf Q e^{-v})$ for all $v>0$, so
+\[
+ \E\,\mathsf Y^2\le2\tau\int_0^\infty\min(1,\mathsf Q e^{-v})\,dv=2\tau\,(1+\log\mathsf Q),
+\]
+and $\E\,\mathsf Y\le(\E\,\mathsf Y^2)^{1/2}$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:bounds}}
+
+\emph{The upper bound.} By~\eqref{eq:Fseq}, Lemma~\ref{lem:sfrow}, and Lemma~\ref{lem:sumn} with $\mathcal I_n=\mathcal Z_n$, $\nu=\log(2q)$ and $\beta=2$,
+\[
+ \E\,\cH_1(\tau)\le\E\,\cF_1(\tau)\le\tau\Big(1+\sqrt{\tfrac12(\log(2q)+\varepsilon)}\Big)^2+C_\varepsilon\sqrt\tau
+\]
+for all $\tau>0$ and $\varepsilon>0$. Divide by $\tau$, let $\tau\to\infty$ and then $\varepsilon\to0$, and use~\eqref{eq:kappa}. For $q=1$ the bound is $(1+\sqrt{(\log2)/2})^2<2.53$.
+
+\emph{The lower bound $1$.} Let $n\ge1$ and let $f=(1,0,\dots,0)\in\Z^q$. For $s,s'\in\mathcal T_n(n)$ consider the row path on $[0,2n]$ with
+\[
+ y(u)=if\quad\text{for }s_i\le u<s_{i+1},\qquad y(u)=(n-i)f\quad\text{for }n+s'_i\le u<n+s'_{i+1},\qquad0\le i\le n .
+\]
+It moves from row $0$ upwards through the rows $if$ during $[0,n)$ and downwards during $[n,2n)$, and it visits only rows $kf$ with $0\le k\le n$. If $k_1f$ is its row just before time $n$ and $k_2f$ its row at time $n$, then its transverse length plus the length of the return from $y(2n-)$ to row $0$ equals $2\max(k_1,k_2)\le2n$. Its reward is
+\[
+ \sum_{i=0}^n\big[\mathsf B_{if}(s_{i+1})-\mathsf B_{if}(s_i)\big]+\sum_{i=0}^n\big[\mathsf B_{(n-i)f}(n+s'_{i+1})-\mathsf B_{(n-i)f}(n+s'_i)\big].
+\]
+The maximum over $s$ of the first sum has the law of $\mathsf M_n(n)$, and so has the maximum over $s'$ of the second sum. Hence $\E\,\cH_1(2n)\ge2\sqrt n\,\mathsf a_n-2n$. By Lemma~\ref{lem:growth}(a), $\E\,\cH_1(2n)\le2n\,\kappa_q$. Therefore
+\[
+ \kappa_q\ge\frac{\mathsf a_n}{\sqrt n}-1\qquad\text{for all }n\ge1,
+\]
+and the right-hand side tends to $1$ by Lemma~\ref{lem:lpp}.
+
+\emph{The lower bound $\mathsf g_{2q}^2/4$.} Fix $\delta>0$ and $n\ge1$. Put $y_0=0$. For $k=1,\dots,n$, when $y_{k-1}$ has been chosen, let $y_k$ be the neighbour $x$ of $y_{k-1}$ for which the increment $\mathsf B_x(k\delta)-\mathsf B_x((k-1)\delta)$ is largest. Almost surely there are no ties. The row path on $[0,n\delta]$ with $y(u)=y_k$ for $(k-1)\delta\le u<k\delta$ has transverse length $n$. The row $y_{k-1}$ is a function of the increments of the Brownian motions before time $(k-1)\delta$. Given these, the $2q$ increments that are compared in the $k$-th step are independent and normal with variance $\delta$. So the reward collected in each step has mean $\sqrt\delta\,\mathsf g_{2q}$, and $y_k-y_{k-1}$ is uniformly distributed on the $2q$ unit vectors and independent of the earlier steps. Thus $(y_k)$ is a simple random walk, $\E|y_n|_2^2=n$, and $\E|y_n|_1\le\sqrt{qn}$. The score of this path, with the return from $y_n$ to row $0$, is at most $\cH_1(n\delta)$, and with Lemma~\ref{lem:growth}(a) we get
+\[
+ n\delta\,\kappa_q\ge\E\,\cH_1(n\delta)\ge n\big(\sqrt\delta\,\mathsf g_{2q}-1\big)-\sqrt{qn}.
+\]
+Divide by $n\delta$ and let $n\to\infty$. This gives $\kappa_q\ge(\sqrt\delta\,\mathsf g_{2q}-1)/\delta$ for every $\delta>0$. The right-hand side is $\mathsf g_{2q}x-x^2$ with $x=\delta^{-1/2}$, and its maximum over $x>0$ is $\mathsf g_{2q}^2/4$.
+
+\emph{Large $q$.} The upper bound divided by $\log q$ tends to $\frac12$. For the lower bound it suffices that
+\begin{equation}\label{eq:maxnormal}
+ \liminf_{k\to\infty}\frac{\mathsf g_k}{\sqrt{2\log k}}\ge1 .
+\end{equation}
+Let $\mathsf N_1,\dots,\mathsf N_k$ be independent standard normal variables with maximum $\mathsf N^*$, let $x>0$, and let $\bar\Phi(x)=\Pb(\mathsf N_1>x)$. Since $\mathsf N^*\ge x\ind\{\mathsf N^*>x\}-(\mathsf N_1)_-$ and $\Pb(\mathsf N^*\le x)=(1-\bar\Phi(x))^k\le e^{-k\bar\Phi(x)}$,
+\[
+ \mathsf g_k\ge x\big(1-e^{-k\bar\Phi(x)}\big)-\frac1{\sqrt{2\pi}} .
+\]
+Let $0<\varepsilon<1$ and $x=\sqrt{2(1-\varepsilon)\log k}$. Then $\bar\Phi(x)\ge(2\pi)^{-1/2}x(1+x^2)^{-1}k^{-(1-\varepsilon)}$, so $k\bar\Phi(x)\to\infty$ as $k\to\infty$, and the lower limit in~\eqref{eq:maxnormal} is at least $\sqrt{1-\varepsilon}$. This proves~\eqref{eq:maxnormal}, and $\kappa_q/\log q\to\frac12$ follows. \qed
+
+\begin{remark}\label{rem:stable}
+Let $1<b<2$ and let the rows carry independent copies of the process $L$ with exponent~\eqref{eq:psib}, so that $\kappa_{q,b}=\kappa(q,L)$. The path used for the bound $\mathsf g_{2q}^2/4$ needs only independent increments and~\eqref{eq:selfsim}. Let $\mathsf g_{2q,b}$ be the mean of the maximum of $2q$ independent copies of $L(1)$. Each step of length $\delta$ now has mean reward $\delta^{1/b}\mathsf g_{2q,b}$, hence $\delta\kappa_{q,b}\ge\delta^{1/b}\mathsf g_{2q,b}-1$, and the choice of the best $\delta$ gives
+\[
+ \kappa_{q,b}\ \ge\ (b-1)^{b-1}\,b^{-b}\,\mathsf g_{2q,b}^{\,b} .
+\]
+For an upper bound, take $\xi=m-X$ in case~\textup{(iii)} of Theorem~\ref{thm:limits}. The bounds~\eqref{eq:small} and~\eqref{eq:large} give $A(t)\gamma(t)\to b/(2-b)+b/(b-1)$, and Propositions~\ref{prop:upper} and~\ref{prop:limit} give
+\[
+ \kappa_{q,b}\ \le\ 2^{12}\cdot4(q+1)^2\Big(\frac b{2-b}+\frac b{b-1}\Big).
+\]
+For $q=1$ the difference of two independent copies of $L(1)$ is symmetric stable, and
+\[
+ \mathsf g_{2,b}=\frac1\pi\,\Gamma\Big(1-\frac1b\Big)\Big(\frac{\pi}{\Gamma(b)\sin(\pi b/2)}\Big)^{1/b},
+\]
+where $\Gamma(\cdot)$ is Euler's function. Since $\mathsf g_{2q,b}\ge\mathsf g_{2,b}$, for each fixed $q$ the constant $\kappa_{q,b}$ is of order $1/((b-1)(2-b))$, uniformly in $b\in(1,2)$.
+\end{remark}
+
+\begin{remark}\label{rem:pam}
+The constant $\kappa_q$ occurs in the theory of the parabolic Anderson model. For $n\ge0$ let $\mathsf A_n(\tau)=\max_{z\in\mathcal Z_n}\mathsf R_z(\tau)$. This is the supremum of the rewards over the paths in $\Z^q$ that start in $0$ and make $n$ jumps to neighbouring rows during $[0,\tau]$. Cranston, Mountford and Shiga~\cite[Theorem~1.3]{CMS02} proved that $\mathsf A_n(n)/n$ converges almost surely to a constant $\mathsf A_q\in(0,\infty)$, and that $\mathsf A_q=\sup_n\E\,\mathsf A_n(n)/n$. We have
+\begin{equation}\label{eq:pam}
+ \kappa_q=\frac{\mathsf A_q^2}4 .
+\end{equation}
+Indeed, $\mathsf A_n(\tau)$ has the law of $\sqrt{\tau/n}\,\mathsf A_n(n)$, so $\E\,\mathsf A_n(\tau)\le\mathsf A_q\sqrt{n\tau}$. It is the maximum of a Gaussian process with variances $\tau$ on the disjoint union of $(2q)^n$ copies of $\mathcal T_n(\tau)$. By~\eqref{eq:Fseq} and Lemma~\ref{lem:sumn} with one variable for each $n$, $\nu=0$ and $\beta=\mathsf A_q$, we get $\kappa_q\le\liminf_{\tau\to\infty}\E\,\cF_1(\tau)/\tau\le\mathsf A_q^2/4$. Conversely, let $\rho>0$ and $n=\lceil\rho\tau\rceil$. By~\eqref{eq:Fseq}, $\cF_1(\tau)\ge\mathsf A_n(\tau)-n$, and $\mathsf A_n(\tau)/\tau\to\mathsf A_q\sqrt\rho$ in probability as $\tau\to\infty$. Lemma~\ref{lem:growth}(c) then gives $\kappa_q\ge\mathsf A_q\sqrt\rho-\rho$, and the choice $\rho=\mathsf A_q^2/4$ gives~\eqref{eq:pam}.
+
+Let $\lambda(\mathsf D)$ be the almost sure Lyapunov exponent of the parabolic Anderson model on $\Z^q$ with diffusion constant $\mathsf D$, driven by independent Brownian motions at the sites, the equation being understood in the Stratonovich sense. Carmona, Koralov and Molchanov~\cite[Theorem~1.1]{CKM01} and Cranston, Mountford and Shiga~\cite[Theorem~2.14]{CMS02} proved that $\lambda(\mathsf D)\log(1/\mathsf D)$ converges as $\mathsf D\to0$, and in~\cite{CMS02} the limit is $\mathsf A_q^2/4$. By~\eqref{eq:pam} the limit is $\kappa_q$. In~\cite{CMS02} the constant is shown to be positive, by means of two neighbouring sites as in Lemma~\ref{lem:lower}, and finite, by an entropy bound. In terms of $\mathsf A_q$, Proposition~\ref{prop:bounds} states that
+\[
+ \max(2,\mathsf g_{2q})\le\mathsf A_q\le2+\sqrt{2\log(2q)} .
+\]
+The path in the proof of the bound $\mathsf g_{2q}^2/4$ follows the largest increments of the neighbouring rows. Paths of this kind were used for lower bounds for the Lyapunov exponent in the work of Carmona and Molchanov~\cite{CM94}, as described in~\cite[Section~2]{CKM01}.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{A prescribed shift.} Let $d\ge3$, let $r+X$ and $r+Y$ be as in Theorem~\ref{thm:compare} with positive minima, and let the atom of $Y$ at its minimum have mass at least $\vec p_c$. Is $\mu_X(r)<\mu_Y(r)$ for every such $r$? This is Question~3 of~\cite{ADH17}. The proof in Section~\ref{sec:compare} needs $r$ large mainly at two places. The excess length of a geodesic must be a small fraction of the number of cells, and a cell must be good with probability at least $1-p_*$, where $p_*$ is the small number in~\eqref{eq:u}. A geodesic that avoids the good cells is not excluded for moderate $r$.
+
+\item \emph{The size of the difference for equal means.} Let $\E X=\E Y$ and $\Var(Y)=\infty$. Theorem~\ref{thm:order} shows that $\mu_Y(r)-\mu_X(r)\le D_X(r)\le C_d\Theta_X(r)$ for large $r$, and~\eqref{eq:gap} is a lower bound that is smaller by the factor $e^{-Cr\Theta_Y(r)}$, up to constants, if $\Theta_X$ and $\Theta_Y$ are comparable. What is the true order, for instance in the example of Section~\ref{sec:intro}, where $X$ and $Y$ differ only by a bounded perturbation? The exponential factor is the probability that the detour of one given segment becomes profitable under the conditional law of $X$ given $Y$. The proof uses detours of a single shape and does not optimize over them.
+
+\item \emph{The next term.} Let $X$ be bounded. Lemma~\ref{lem:projection} determines $\mu_X(r)$ up to $h(r+a)-h(r+m)$, which is expected to be of order $r^{-2}$. What is the next term after $\kappa_{d-1}\Var(X)/r$ in~\eqref{eq:old}, and does it depend on the law of $X$ only through its first three moments? One would need a rate of convergence in Proposition~\ref{prop:limit}, where the proof gives none, and the law of the transverse edges that are used by geodesics.
+
+\item \emph{Other directions.} Let $x\in\R^d$ have at least two nonzero coordinates. At a large shift a geodesic from $0$ to a point near $nx$ is close to a directed path, and the first correction to $r|x|_1$ is the time constant of directed first passage percolation with the passage times $X$. It is of order one and in general not equal to $|x|_1\E X$. Jacquet~\cite{Jac25} proved that the time constant is strictly smaller than the directed one if the atom at the minimum has mass less than $\vec p_c$ and the mean is finite. For which pairs $X$, $Y$ is the comparison strict at all large shifts? For useful laws the known theorems cover every direction \cite[Theorem~1.7]{Jac23}.
+
+\item \emph{The constants.} Find $\kappa_q$ and $\kappa_{q,b}$. Proposition~\ref{prop:bounds} gives $1\le\kappa_1\le2.53$ and $\kappa_q=(\frac12+o(1))\log q$. What is $\kappa_1$, and what is the second term for large $q$? By Remark~\ref{rem:pam} these are questions about the constant of~\cite{CKM01,CMS02}. The upper bound in Proposition~\ref{prop:bounds} uses inequalities for Gaussian processes. For stable rows the upper bound in Remark~\ref{rem:stable} has a large numerical constant and grows like $q^2$. What are the sharp asymptotics of $\kappa_{q,b}$ as $b\to1$ and $b\to2$, and how does $\kappa_{q,b}$ grow with $q$? The law of large numbers used in Lemma~\ref{lem:growth} gives no rate at which $\E\cH_1(\tau)/\tau$ converges, so a computation with finite $\tau$ bounds the constants from below but says nothing on the error.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided part of the computational resources through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+No data were generated for this paper, and no computer programs were used for its results.
+
+The source of this paper is in the repository \url{https://github.com/yspennstate/strict-comparison-variance-corrections-first-passage-percolation-large-common-shift}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems, as part of a broader research project on the use of AI to prove open problems. An agent running OpenAI's Codex proposed the statements and wrote first proofs, and other AI agents checked these. An agent running Anthropic's Claude derived the proofs again, replaced several of the arguments, strengthened the lower bound in Theorem~\ref{thm:compare} and wrote the text. No proof assistant was used.
+
+The AI agents mentioned in this declaration ran inside the Brain framework~\cite{BrainFramework} and used Math Brain~\cite{MathBrainRepo} (\url{https://github.com/yspennstate/math-brain-public}), a persistent memory shared by many Claude and Codex agents. The agents store claims, proofs, failed attempts and methods there, look up each other's results, divide the work and audit it. The store of Math Brain, its code and its records are not public. Math Brain is described in~\cite{MathBrainPaper}.
+
+The argument rests on the work of others. The comparison theorem, the use of the increasing concave order and the use of a coupling on every edge are due to van den Berg and Kesten~\cite{vdBK93}, with the extension in the plane by Marchand~\cite{Mar02}, and the coupling goes back to Strassen~\cite{Str65}. The question was raised by van den Berg and Kesten~\cite[Remark~2.14]{vdBK93}, and the case of dimension at least three, which remained after~\cite{Mar02}, is Question~3 of Auffinger, Damron and Hanson~\cite{ADH17}. The relation between shifts and geodesic lengths was developed by Krishnan, Rassoul-Agha and Sepp\"al\"ainen~\cite{KRS23}. The reduction to the switching of rows and the case of bounded $X$ are from the earlier paper~\cite{ShmShift}. The constant $\kappa_q$ is defined there, and suprema of this kind over paths among independent Brownian motions were studied before by Carmona, Koralov and Molchanov~\cite{CKM01} and by Cranston, Mountford and Shiga~\cite{CMS02}. The new results are Theorems~\ref{thm:compare} and~\ref{thm:order}, the unbounded case of Theorem~\ref{thm:limits}, and Corollary~\ref{cor:length}. Proposition~\ref{prop:bounds} and Remarks~\ref{rem:stable} and~\ref{rem:pam} are also added here; the path used for one of the lower bounds in the proposition follows Carmona and Molchanov~\cite{CM94}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AT07}
+R.~J.~Adler and J.~E.~Taylor,
+\emph{Random Fields and Geometry},
+Springer Monographs in Mathematics, Springer, 2007. \url{https://doi.org/10.1007/978-0-387-48116-6}
+
+\bibitem{ADH17}
+A.~Auffinger, M.~Damron and J.~Hanson,
+\emph{50 Years of First-Passage Percolation},
+University Lecture Series \textbf{68}, American Mathematical Society, 2017. \url{https://doi.org/10.1090/ulect/068}; arXiv:1511.03262 (numbers of statements refer to the arXiv version).
+
+\bibitem{Bar01}
+Yu.~Baryshnikov,
+\emph{GUEs and queues},
+Probab.\ Theory Related Fields \textbf{119} (2001), no.~2, 256--274. \url{https://doi.org/10.1007/PL00008760}
+
+\bibitem{BaGT22}
+A.-L.~Basdevant, J.-B.~Gou\'er\'e and M.~Th\'eret,
+\emph{First-order behavior of the time constant in Bernoulli first-passage percolation},
+Ann.\ Appl.\ Probab.\ \textbf{32} (2022), no.~6, 4535--4567. \url{https://doi.org/10.1214/22-AAP1795}; arXiv:2106.12266.
+
+\bibitem{BGT87}
+N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels,
+\emph{Regular Variation},
+Encyclopedia of Mathematics and its Applications \textbf{27}, Cambridge University Press, 1987. \url{https://doi.org/10.1017/CBO9780511721434}
+
+\bibitem{Bor75}
+C.~Borell,
+\emph{The Brunn--Minkowski inequality in Gauss space},
+Invent.\ Math.\ \textbf{30} (1975), no.~2, 207--216. \url{https://doi.org/10.1007/BF01425510}
+
+\bibitem{CKM01}
+R.~Carmona, L.~Koralov and S.~Molchanov,
+\emph{Asymptotics for the almost sure Lyapunov exponent for the solution of the parabolic Anderson problem},
+Random Oper.\ Stochastic Equations \textbf{9} (2001), no.~1, 77--86. \url{https://doi.org/10.1515/rose.2001.9.1.77}; arXiv:math/0206134.
+
+\bibitem{CM94}
+R.~A.~Carmona and S.~A.~Molchanov,
+\emph{Parabolic Anderson problem and intermittency},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{108} (1994), no.~518. \url{https://doi.org/10.1090/memo/0518}
+
+\bibitem{Cha05}
+S.~Chatterjee,
+\emph{An error bound in the Sudakov--Fernique inequality},
+preprint, 2005, arXiv:math/0510424.
+
+\bibitem{CC13}
+F.~Comets and M.~Cranston,
+\emph{Overlaps and pathwise localization in the Anderson polymer model},
+Stochastic Process.\ Appl.\ \textbf{123} (2013), 2446--2471. \url{https://doi.org/10.1016/j.spa.2013.02.010}
+
+\bibitem{CMS02}
+M.~Cranston, T.~S.~Mountford and T.~Shiga,
+\emph{Lyapunov exponents for the parabolic Anderson model},
+Acta Math.\ Univ.\ Comenian.\ (N.S.) \textbf{71} (2002), no.~2, 163--188. \url{http://www.iam.fmph.uniba.sk/amuc/_vol-71/_no_2/_cranston/cranston.html}
+
+\bibitem{Fer75}
+X.~Fernique,
+\emph{Regularit\'e des trajectoires des fonctions al\'eatoires gaussiennes},
+in: \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour IV--1974, Lecture Notes in Mathematics \textbf{480}, Springer, 1975, pp.~1--96. \url{https://doi.org/10.1007/BFb0080190}
+
+\bibitem{GW91}
+P.~W.~Glynn and W.~Whitt,
+\emph{Departures from many queues in series},
+Ann.\ Appl.\ Probab.\ \textbf{1} (1991), no.~4, 546--572. \url{https://doi.org/10.1214/aoap/1177005838}
+
+\bibitem{Gor24}
+C.~Gorski,
+\emph{Strict monotonicity for first passage percolation on graphs of polynomial growth and quasi-trees},
+Ann.\ Probab.\ \textbf{52} (2024), no.~4, 1487--1537. \url{https://doi.org/10.1214/23-aop1676}; arXiv:2208.13922.
+
+\bibitem{GTW01}
+J.~Gravner, C.~A.~Tracy and H.~Widom,
+\emph{Limit theorems for height fluctuations in a class of discrete space and time growth models},
+J.\ Statist.\ Phys.\ \textbf{102} (2001), no.~5--6, 1085--1132. \url{https://doi.org/10.1023/A:1004879725949}; arXiv:math/0005133 (numbers of statements refer to the arXiv version).
+
+\bibitem{HMO02}
+B.~M.~Hambly, J.~B.~Martin and N.~O'Connell,
+\emph{Concentration results for a Brownian directed percolation problem},
+Stochastic Process.\ Appl.\ \textbf{102} (2002), no.~2, 207--220. \url{https://doi.org/10.1016/S0304-4149(02)00177-1}
+
+\bibitem{Jac23}
+A.~Jacquet,
+\emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times},
+Stochastic Process.\ Appl.\ \textbf{179} (2025), Paper No.~104496. \url{https://doi.org/10.1016/j.spa.2024.104496}; arXiv:2310.04091 (numbers of statements refer to the arXiv version).
+
+\bibitem{Jac25}
+A.~Jacquet,
+\emph{Strict inequality between the time constants of first-passage percolation and directed first-passage percolation},
+Electron.\ Commun.\ Probab.\ \textbf{30} (2025), Paper No.~80, 1--11. \url{https://doi.org/10.1214/25-ECP729}; arXiv:2412.20779.
+
+\bibitem{KRS23}
+A.~Krishnan, F.~Rassoul-Agha and T.~Sepp\"al\"ainen,
+\emph{Geodesic length and shifted weights in first-passage percolation},
+Comm.\ Amer.\ Math.\ Soc.\ \textbf{3} (2023), 209--289. \url{https://doi.org/10.1090/cams/18}; arXiv:2101.12324.
+
+\bibitem{Mar02}
+R.~Marchand,
+\emph{Strict inequalities for the time constant in first passage percolation},
+Ann.\ Appl.\ Probab.\ \textbf{12} (2002), no.~3, 1001--1038. \url{https://doi.org/10.1214/aoap/1031863179}
+
+\bibitem{Sep97}
+T.~Sepp\"al\"ainen,
+\emph{A scaling limit for queues in series},
+Ann.\ Appl.\ Probab.\ \textbf{7} (1997), no.~4, 855--872. \url{https://doi.org/10.1214/aoap/1043862414}
+
+\bibitem{ShmShift}
+Y.~Shmalo,
+\emph{The axial time constant of first passage percolation after a large common shift},
+preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24944369}; \url{https://github.com/yspennstate/first-passage-time-constant-large-shift}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math research brain: the method, with basic examples}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\bibitem{Str65}
+V.~Strassen,
+\emph{The existence of probability measures with given marginals},
+Ann.\ Math.\ Statist.\ \textbf{36} (1965), 423--439. \url{https://doi.org/10.1214/aoms/1177700153}
+
+\bibitem{TIS76}
+B.~S.~Tsirelson, I.~A.~Ibragimov and V.~N.~Sudakov,
+\emph{Norms of Gaussian sample functions},
+in: Proceedings of the Third Japan--USSR Symposium on Probability Theory, Lecture Notes in Mathematics \textbf{550}, Springer, 1976, pp.~20--41. \url{https://doi.org/10.1007/BFb0077482}
+
+\bibitem{vdBK93}
+J.~van den Berg and H.~Kesten,
+\emph{Inequalities for the time constant in first-passage percolation},
+Ann.\ Appl.\ Probab.\ \textbf{3} (1993), no.~1, 56--80. \url{https://doi.org/10.1214/aoap/1177005507}
+
+\end{thebibliography}
+
+\section*{Notation}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l@{\quad}p{0.6\textwidth}@{\quad}l@{}}
+\hline
+Symbol & Meaning & Defined\\
+\hline
+$\mu_X(r)$ & time constant in direction $e_1$ for passage times $r+X$ & Section~\ref{sec:intro}\\
+$D_X(r)$ & $r+\E X-\mu_X(r)$ & Section~\ref{sec:intro}\\
+$\Theta_X(r)$ & $\E\min((X-X')^2/r,|X-X'|)$ & \eqref{eq:Theta}\\
+$V(t)$ & truncated variance of $X$ & Theorem~\ref{thm:limits}\\
+$q$ & $d-1$, the dimension of the set of rows & Section~\ref{sec:projection}\\
+$m$, $a$ & mean of $X$; a lower bound for $X$ & Section~\ref{sec:projection}\\
+$\xi$, $\xi_{(k,y)}$ & reward $m-X$; its copy at level $k$ in row $y$ & Section~\ref{sec:projection}\\
+$J$, $t$ & transverse length; toll & Section~\ref{sec:projection}\\
+$H_n(t)$, $F_n(t)$ & optimal score with return to row $0$; with free end & \eqref{eq:Hn}, \eqref{eq:Fn}\\
+$h(t)$ & growth rate of $\E H_n(t)$ & \eqref{eq:h}\\
+$f$ & the row $(1,0,\dots,0)$ & Lemma~\ref{lem:lower}\\
+$\gamma(t)$ & $\E\min(\xi^2/t^2,|\xi|/t)$ & \eqref{eq:gamma}\\
+$\mathsf p_\ell(\omega)$, $\mathsf N_\ell(\omega)$ & probability of a rise by $\omega$ within $\ell$ steps; number of such rises & Section~\ref{sec:upper}\\
+$\ell$, $K$ & number of levels in a cell; number of cells along a row & Section~\ref{sec:upper}\\
+$G$ & $4d^2$ & \eqref{eq:animals}\\
+$Y_{n,j}$ & best score with transverse length $j$ & Lemma~\ref{lem:exp}\\
+$C_d$ & constant in Theorem~\ref{thm:order} & Theorem~\ref{thm:order}\\
+$\chi$, $p(y)$, $v(y)$, $\alpha(y)$ & indicator of $X>Y$ and its conditional mean; two functions of $y$ & Section~\ref{sec:compare}\\
+$B$, $p_0$, $v_0$, $\alpha_1$ & set of values of $Y$, its probability, and bounds on it & Section~\ref{sec:compare}\\
+$\cY$ & $\sigma$-field of all variables $Y_e$ & Section~\ref{sec:compare}\\
+$\pi_n$, $R_n$ & geodesic from $0$ to $ne_1$; number of its excess steps & Section~\ref{sec:compare}\\
+$p_*$, $u$ & constants in the choice of $\ell$ & \eqref{eq:u}\\
+$I_{k,y}$, $I^*_{k,y}$, $W_{k,y}$ & straight segment; transverse edges of its detour; gain & Section~\ref{sec:compare}\\
+$\Pt$, $\Lambda$, $\delta$ & tilted law, its density and the size of the tilt & Lemma~\ref{lem:gain}\\
+$A$, $b$, $\psi$, $L$ & time scale, its index, limit exponent, L\'evy process & Section~\ref{ss:hyp}\\
+$\cH_c(\tau)$, $\cF_c(\tau)$ & optima of the limit problem with toll $c$; $\cF_c$ has a free end & Section~\ref{sec:switching}\\
+$\kappa(q,L)$, $\kappa_c$ & growth rate of the limit problem with toll $1$; with toll $c$ & \eqref{eq:kappa}\\
+$\kappa_q$, $\kappa_{q,b}$ & its values for Brownian motion and for the stable process & Theorem~\ref{thm:limits}\\
+$\mathsf B_y$ & independent standard Brownian motions attached to the rows & Section~\ref{sec:bounds}\\
+$\mathsf g_k$ & mean of the maximum of $k$ independent standard normal variables & Section~\ref{sec:bounds}\\
+$\mathsf g_{2q,b}$ & mean of the maximum of $2q$ independent copies of $L(1)$ & Remark~\ref{rem:stable}\\
+$\mathcal T_n(\tau)$ & ordered $n$-tuples of times in $[0,\tau]$ & Section~\ref{sec:bounds}\\
+$\mathsf M_n(\tau)$, $\mathsf a_n$ & last passage value among $n+1$ Brownian motions; $\E\,\mathsf M_n(1)$ & \eqref{eq:lpp}\\
+$\mathcal Z_n$ & sequences of $n$ steps between neighbouring rows, from row $0$ & Section~\ref{sec:bounds}\\
+$\mathsf U_z(s)$, $\mathsf R_z(\tau)$ & reward along $z$ with jump times $s$; its maximum over $s$ & \eqref{eq:Rz}\\
+$\mathsf D$, $\lambda(\mathsf D)$ & diffusion constant and Lyapunov exponent of the parabolic Anderson model & Remark~\ref{rem:pam}\\
+$\mathsf A_n(\tau)$, $\mathsf A_q$ & best reward with $n$ jumps; its growth rate, the constant of~\cite{CMS02} & Remark~\ref{rem:pam}\\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
