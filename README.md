@@ -1,5 +1,7 @@
 # Strict comparison and variance corrections for first passage percolation with a large common shift
 
+Paper: [main.pdf](paper/main.pdf)
+
 Yitzchak Shmalo
 
 Take first passage percolation on Z^d, d >= 2, with passage times r + X, where X is integrable and bounded below and the
